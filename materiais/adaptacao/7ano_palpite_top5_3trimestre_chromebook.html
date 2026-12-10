@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palpite Top 5 · 7A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d3b2e;--bg2:#145a45;--gold:#f2c14e;--gold2:#ffdf8a;--ink:#fffaf0;--card:#ffffff;--cardInk:#17261f;--red:#e0503c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#1d6b52 0%,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.lights{display:flex;justify-content:space-between;gap:6px;margin-bottom:18px}
+.lights i{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:blink 1.6s infinite alternate}
+.lights i:nth-child(3n+1){background:#ff7a66;box-shadow:0 0 12px #ff7a66;animation-delay:.4s}
+.lights i:nth-child(3n+2){background:#8fe3c0;box-shadow:0 0 12px #8fe3c0;animation-delay:.8s}
+@keyframes blink{to{opacity:.35}}
+.tag{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:12px 0 8px;text-wrap:balance}
+.lead{margin:0 0 22px;color:#d9eee5;max-width:60ch}
+.box{background:var(--card);color:var(--cardInk);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.box h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+.box p.s{margin:0 0 12px;color:#4a5a52;font-size:15px}
+label.l{font-weight:700;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid #c9d6cf;border-radius:12px;min-height:48px}
+input[type=text]:focus{outline:3px solid var(--gold);border-color:#0d3b2e}
+.sug{list-style:none;margin:6px 0 0;padding:0;border-radius:12px;overflow:hidden;border:1px solid #dfe7e2}
+.sug:empty{display:none}
+.sug button{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;border:0;border-top:1px solid #eef2ef;background:#fff;cursor:pointer;min-height:44px}
+.sug li:first-child button{border-top:0}
+.sug button:hover,.sug button:focus{background:#fff4d4;outline:none}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e8f6ef;border:2px solid #1d6b52;border-radius:12px;padding:10px 14px;font-weight:800}
+.chosen button{font:inherit;font-size:14px;border:0;background:none;color:#1d6b52;text-decoration:underline;cursor:pointer;min-height:44px}
+.alt{margin-top:10px;font-size:14px}
+.alt button{font:inherit;font-size:14px;border:0;background:none;color:#1d6b52;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.q{display:flex;gap:14px;align-items:flex-start}
+.medal{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;background:linear-gradient(160deg,var(--gold2),var(--gold));color:#4a3300;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-weight:700;padding:12px 14px;min-height:52px;border:2px solid #d4dfd9;border-radius:14px;background:#f7faf8;color:var(--cardInk);cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.opt:hover{border-color:#1d6b52}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9fb3a9;display:grid;place-items:center}
+.opt[aria-pressed=true]{border-color:#0d3b2e;background:#fff4d4;transform:scale(1.01)}
+.opt[aria-pressed=true] .dot{border-color:#0d3b2e;background:#0d3b2e}
+.opt[aria-pressed=true] .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.send{display:block;width:100%;font-family:Fredoka,sans-serif;font-size:22px;font-weight:700;padding:16px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2a00;cursor:pointer;min-height:60px;box-shadow:0 6px 0 #b8892a}
+.send:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.send:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{min-height:24px;margin:10px 0 0;font-weight:700;text-align:center}
+.done{text-align:center}
+.done .big{font-size:64px;line-height:1}
+.resumo{list-style:none;padding:0;margin:14px 0 0;text-align:left}
+.resumo li{padding:8px 0;border-top:1px solid #e3ebe6}
+.resumo b{display:inline-block;min-width:3.2em}
+.rules{font-size:15px;color:#d9eee5;margin:0 0 18px;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <span class="tag">7A · Matemática · 3º Trimestre</span>
+  <h1>Quem está no Top 5 da turma?</h1>
+  <p class="lead">Dê o seu palpite: quem ficou do 5º ao 1º lugar na média do 3º trimestre? Escolha um nome em cada pergunta e envie antes de o professor começar a revelar.</p>
+  <ul class="rules">
+    <li>Você só pode enviar uma vez.</li>
+    <li>Quem errar uma posição continua acompanhando, mas sai da disputa pelo prêmio.</li>
+    <li>Ganha quem acertar as cinco posições.</li>
+  </ul>
+
+  <div id="jogo">
+    <section class="box" aria-labelledby="t-nome">
+      <h2 id="t-nome">Seu nome</h2>
+      <p class="s">Digite as primeiras letras e clique no seu nome.</p>
+      <div id="nomeArea">
+        <label class="l" for="busca">Nome</label>
+        <input type="text" id="busca" autocomplete="off" placeholder="Comece a digitar…">
+        <ul class="sug" id="sug"></ul>
+        <div class="alt"><button type="button" id="naoEsta">Meu nome não está na lista</button></div>
+      </div>
+      <div id="livreArea" hidden>
+        <label class="l" for="livre">Escreva seu nome completo</label>
+        <input type="text" id="livre" autocomplete="off">
+        <div class="alt"><button type="button" id="voltaLista">Voltar para a lista</button></div>
+      </div>
+      <div id="escolhido" hidden></div>
+    </section>
+
+    <div id="perguntas"></div>
+
+    <button class="send" id="enviar" type="button" disabled>Enviar meu palpite</button>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+
+  <section class="box done" id="pronto" hidden>
+    <svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#f2c14e" stroke="#b8892a" stroke-width="1"/></svg>
+    <h2>Palpite enviado!</h2>
+    <p class="s">Agora é só esperar o professor revelar o pódio. Confira se você acertou:</p>
+    <ul class="resumo" id="resumo"></ul>
+  </section>
+</div>
+
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd0cya9DeEyUh4d1lMecTy3W5P5zJR-uEUeYryzR0U8wyIyTw/formResponse';
+const F={nome:'entry.92939802',turma:'entry.1767871945',ativ:'entry.495326704',res:'entry.664553886'};
+const TURMA='7A MAT', ATIV='Palpite Top 5 - 3º Trimestre 7A', KEY='palpiteTop5_7A_3tri';
+const ALUNOS=['Ana Clara Martins Mielezarski','Ana Lauren dos Santos Lombardo','Antônio Oliveira Corrêa de Medeiros','Bernardo Matheus Marques','Davi Lucas Dalaroza Medeiros','Eduarda Specht Martins','Eduardo Nunes Ramos','Guilherme Vicennti Vargas da Silva','Gustavo Accinelli Teixeira','Isabelli da Silva de Araújo','Isabelly de Souza Dullius','João Victor Ibias dos Santos','Leonardo Scholl Feldmann','Lorenzo Vidal Berwanger','Luan de Oliveira Picaz','Luis Otavio Borges Marx','Maiele Rohde Rodrigues','Maria Luiza Oliveira Machado','Millena Bitencourt de Oliveira Alves','Murilo Nunes Souza','Murilo Vianna dos Santos','Naomi Magnólia de Limas Maier','Nicolas Umbersbach Coelho','Rafael Narcizo das Neves da Silva','Samuel Rossano','Shadia Fahed Azevedo Hamad','Sofia Stumpf Santana','Valentina Marques Duzac','Davi Machado Lemos Larcen','Antônia Vaz Rybarczik'];
+// Opções de cada posição (sem indicar a resposta certa)
+const PERG=[
+ {pos:5,nomes:['Maiele Rohde Rodrigues','Murilo Nunes Souza','Bernardo Matheus Marques']},
+ {pos:4,nomes:['Isabelli da Silva de Araújo','Rafael Narcizo das Neves da Silva','Antônio Oliveira Corrêa de Medeiros']},
+ {pos:3,nomes:['Lorenzo Vidal Berwanger','Davi Lucas Dalaroza Medeiros','Eduardo Nunes Ramos']},
+ {pos:2,nomes:['Sofia Stumpf Santana','Isabelly de Souza Dullius','Millena Bitencourt de Oliveira Alves']},
+ {pos:1,nomes:['Antônia Vaz Rybarczik','Maria Luiza Oliveira Machado','Luis Otavio Borges Marx']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+let nome='', livre=false; const resp={};
+
+function get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function put(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+
+function mostrarPronto(d){
+  $('jogo').hidden=true; $('pronto').hidden=false;
+  $('resumo').innerHTML=PERG.map(p=>`<li><b>${p.pos}º</b> ${esc(d.resp[p.pos]||'')}</li>`).join('');
+}
+
+$('perguntas').innerHTML=PERG.map(p=>`
+<section class="box" aria-labelledby="q${p.pos}">
+  <div class="q"><div class="medal" aria-hidden="true">${p.pos}º</div>
+  <div style="flex:1"><h2 id="q${p.pos}">Quem ficou em ${p.pos}º lugar?</h2>
+  <div class="opts" role="group" aria-labelledby="q${p.pos}">
+   ${mix(p.nomes).map(n=>`<button type="button" class="opt" aria-pressed="false" data-pos="${p.pos}" data-nome="${esc(n)}"><span class="dot" aria-hidden="true"></span>${esc(n)}</button>`).join('')}
+  </div></div></div>
+</section>`).join('');
+
+function checar(){
+  const ok=(livre?$('livre').value.trim().length>3:!!nome)&&PERG.every(p=>resp[p.pos]);
+  $('enviar').disabled=!ok;
+  const falta=PERG.filter(p=>!resp[p.pos]).length;
+  $('msg').textContent=ok?'Tudo pronto. Confira e envie!':(falta?`Faltam ${falta} posição(ões).`:'Falta escolher seu nome.');
+}
+
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  const pos=b.dataset.pos;
+  document.querySelectorAll(`.opt[data-pos="${pos}"]`).forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); resp[pos]=b.dataset.nome; checar();
+}));
+
+function sugerir(){
+  const q=norm($('busca').value.trim());
+  if(q.length<2){$('sug').innerHTML='';return}
+  const lista=ALUNOS.filter(n=>norm(n).split(' ').some(p=>p.startsWith(q))||norm(n).startsWith(q)).slice(0,6);
+  $('sug').innerHTML=lista.map(n=>`<li><button type="button" data-n="${esc(n)}">${esc(n)}</button></li>`).join('');
+}
+$('busca').addEventListener('input',sugerir);
+$('sug').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  nome=b.dataset.n; $('nomeArea').hidden=true; $('escolhido').hidden=false;
+  $('escolhido').innerHTML=`<div class="chosen"><span>${esc(nome)}</span><button type="button" id="trocar">Trocar</button></div>`;
+  $('trocar').addEventListener('click',()=>{nome='';$('escolhido').hidden=true;$('nomeArea').hidden=false;$('busca').value='';$('sug').innerHTML='';$('busca').focus();checar()});
+  checar();
+});
+$('naoEsta').addEventListener('click',()=>{livre=true;nome='';$('nomeArea').hidden=true;$('livreArea').hidden=false;$('livre').focus();checar()});
+$('voltaLista').addEventListener('click',()=>{livre=false;$('livreArea').hidden=true;$('nomeArea').hidden=false;checar()});
+$('livre').addEventListener('input',checar);
+
+$('enviar').addEventListener('click',async()=>{
+  const quem=livre?$('livre').value.trim()+' (fora da lista)':nome;
+  const resultado=PERG.map(p=>`${p.pos}º: ${resp[p.pos]}`).join(' | ');
+  $('enviar').disabled=true; $('msg').textContent='Enviando…';
+  const fd=new FormData();
+  fd.append(F.nome,quem); fd.append(F.turma,TURMA); fd.append(F.ativ,ATIV); fd.append(F.res,resultado);
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});
+    const d={nome:quem,resp:{...resp}}; put(d); mostrarPronto(d);
+  }catch(e){
+    $('enviar').disabled=false; $('msg').textContent='Não consegui enviar. Confira a internet e tente de novo.';
+  }
+});
+
+const salvo=get(); if(salvo&&salvo.resp) mostrarPronto(salvo); else checar();
+}
+</script>
+</body>
+</html>

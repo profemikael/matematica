@@ -55,6 +55,9 @@ input[type=text]:focus{outline:3px solid var(--gold);border-color:#0d3b2e}
 .resumo{list-style:none;padding:0;margin:14px 0 0;text-align:left}
 .resumo li{padding:8px 0;border-top:1px solid #e3ebe6}
 .resumo b{display:inline-block;min-width:3.2em}
+.passo{font-weight:800;color:#1d6b52;font-size:14px;margin:0 0 6px}
+.bar{height:8px;border-radius:99px;background:#e3ebe6;margin:0 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qbox{animation:entra .35s both}@keyframes entra{from{opacity:0;transform:translateX(24px)}}
 .rules{font-size:15px;color:#d9eee5;margin:0 0 18px;padding-left:20px}
 </style>
 </head>
@@ -63,9 +66,9 @@ input[type=text]:focus{outline:3px solid var(--gold);border-color:#0d3b2e}
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <span class="tag">8A · Matemática · 3º Trimestre</span>
   <h1>Quem está no Top 5 da turma?</h1>
-  <p class="lead">Dê o seu palpite: quem ficou do 5º ao 1º lugar na média do 3º trimestre? Escolha um nome em cada pergunta e envie antes de o professor começar a revelar.</p>
+  <p class="lead">Dê o seu palpite: quem ficou do 5º ao 1º lugar na média do 3º trimestre? Responda antes de o professor começar a revelar.</p>
   <ul class="rules">
-    <li>Você só pode enviar uma vez.</li>
+    <li>Uma pergunta por vez. Clicou, está respondido: não dá para voltar nem trocar.</li>
     <li>Quem errar uma posição continua acompanhando, mas sai da disputa pelo prêmio.</li>
     <li>Ganha quem acertar as cinco posições.</li>
   </ul>
@@ -86,12 +89,13 @@ input[type=text]:focus{outline:3px solid var(--gold);border-color:#0d3b2e}
         <div class="alt"><button type="button" id="voltaLista">Voltar para a lista</button></div>
       </div>
       <div id="escolhido" hidden></div>
+      <p class="s" style="margin-top:14px">Atenção: depois que você clicar num nome, a resposta fica valendo e não dá para voltar.</p>
+      <button class="send" id="comecar" type="button" disabled>Começar</button>
     </section>
 
     <div id="perguntas"></div>
-
-    <button class="send" id="enviar" type="button" disabled>Enviar meu palpite</button>
     <p class="msg" id="msg" role="status"></p>
+    <button class="send" id="enviar" type="button" hidden>Tentar enviar de novo</button>
   </div>
 
   <section class="box done" id="pronto" hidden>
@@ -117,10 +121,10 @@ const PERG=[
  {pos:1,nomes:['Alice dos Santos Hofmam','Pietra Pereira Fraga','Sophia Aparecida Mendes']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=id=>document.getElementById(id);
-let nome='', livre=false; const resp={};
+let nome='', livre=false;
 
 function get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function put(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
@@ -129,28 +133,47 @@ function mostrarPronto(d){
   $('jogo').hidden=true; $('pronto').hidden=false;
   $('resumo').innerHTML=PERG.map(p=>`<li><b>${p.pos}º</b> ${esc(d.resp[p.pos]||'')}</li>`).join('');
 }
+let estado={nome:'',resp:{},enviado:false};
+function salvar(){put(estado)}
+function quemOk(){return livre?$('livre').value.trim().length>3:!!nome}
+function checar(){$('comecar').disabled=!quemOk()}
 
-$('perguntas').innerHTML=PERG.map(p=>`
-<section class="box" aria-labelledby="q${p.pos}">
-  <div class="q"><div class="medal" aria-hidden="true">${p.pos}º</div>
-  <div style="flex:1"><h2 id="q${p.pos}">Quem ficou em ${p.pos}º lugar?</h2>
-  <div class="opts" role="group" aria-labelledby="q${p.pos}">
-   ${mix(p.nomes).map(n=>`<button type="button" class="opt" aria-pressed="false" data-pos="${p.pos}" data-nome="${esc(n)}"><span class="dot" aria-hidden="true"></span>${esc(n)}</button>`).join('')}
-  </div></div></div>
-</section>`).join('');
-
-function checar(){
-  const ok=(livre?$('livre').value.trim().length>3:!!nome)&&PERG.every(p=>resp[p.pos]);
-  $('enviar').disabled=!ok;
-  const falta=PERG.filter(p=>!resp[p.pos]).length;
-  $('msg').textContent=ok?'Tudo pronto. Confira e envie!':(falta?`Faltam ${falta} posição(ões).`:'Falta escolher seu nome.');
+function pergunta(){
+  const i=PERG.findIndex(p=>!estado.resp[p.pos]);
+  if(i<0){enviar();return}
+  const p=PERG[i];
+  $('perguntas').innerHTML=`<section class="box qbox" aria-labelledby="q${p.pos}">
+   <p class="passo">Pergunta ${i+1} de ${PERG.length} · ${esc(estado.nome)}</p>
+   <div class="bar" aria-hidden="true"><i style="width:${i/PERG.length*100}%"></i></div>
+   <div class="q"><div class="medal" aria-hidden="true">${p.pos}º</div>
+   <div style="flex:1"><h2 id="q${p.pos}">Quem ficou em ${p.pos}º lugar?</h2>
+   <div class="opts" role="group" aria-labelledby="q${p.pos}">
+    ${mix(p.nomes).map(n=>`<button type="button" class="opt" data-nome="${esc(n)}"><span class="dot" aria-hidden="true"></span>${esc(n)}</button>`).join('')}
+   </div></div></div></section>`;
+  let travado=false;
+  $('perguntas').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(travado)return; travado=true;
+    b.setAttribute('aria-pressed','true');
+    $('perguntas').querySelectorAll('.opt').forEach(o=>o.disabled=true);
+    estado.resp[p.pos]=b.dataset.nome; salvar();
+    setTimeout(pergunta,450);
+  }));
+  const f=$('perguntas').querySelector('.opt'); if(f) f.focus();
 }
 
-document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
-  const pos=b.dataset.pos;
-  document.querySelectorAll(`.opt[data-pos="${pos}"]`).forEach(o=>o.setAttribute('aria-pressed','false'));
-  b.setAttribute('aria-pressed','true'); resp[pos]=b.dataset.nome; checar();
-}));
+async function enviar(){
+  $('perguntas').innerHTML=''; $('enviar').hidden=true; $('msg').textContent='Enviando seu palpite…';
+  const resultado=PERG.map(p=>`${p.pos}º: ${estado.resp[p.pos]}`).join(' | ');
+  const fd=new FormData();
+  fd.append(F.nome,estado.nome); fd.append(F.turma,TURMA); fd.append(F.ativ,ATIV); fd.append(F.res,resultado);
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});
+    estado.enviado=true; salvar(); mostrarPronto(estado);
+  }catch(e){
+    $('msg').textContent='Não consegui enviar. Confira a internet e clique no botão abaixo.'; $('enviar').hidden=false;
+  }
+}
+$('enviar').addEventListener('click',enviar);
 
 function sugerir(){
   const q=norm($('busca').value.trim());
@@ -169,22 +192,15 @@ $('sug').addEventListener('click',e=>{
 $('naoEsta').addEventListener('click',()=>{livre=true;nome='';$('nomeArea').hidden=true;$('livreArea').hidden=false;$('livre').focus();checar()});
 $('voltaLista').addEventListener('click',()=>{livre=false;$('livreArea').hidden=true;$('nomeArea').hidden=false;checar()});
 $('livre').addEventListener('input',checar);
-
-$('enviar').addEventListener('click',async()=>{
-  const quem=livre?$('livre').value.trim()+' (fora da lista)':nome;
-  const resultado=PERG.map(p=>`${p.pos}º: ${resp[p.pos]}`).join(' | ');
-  $('enviar').disabled=true; $('msg').textContent='Enviando…';
-  const fd=new FormData();
-  fd.append(F.nome,quem); fd.append(F.turma,TURMA); fd.append(F.ativ,ATIV); fd.append(F.res,resultado);
-  try{
-    await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});
-    const d={nome:quem,resp:{...resp}}; put(d); mostrarPronto(d);
-  }catch(e){
-    $('enviar').disabled=false; $('msg').textContent='Não consegui enviar. Confira a internet e tente de novo.';
-  }
+$('comecar').addEventListener('click',()=>{
+  if(!quemOk())return;
+  estado.nome=livre?$('livre').value.trim()+' (fora da lista)':nome; salvar();
+  $('t-nome').closest('section').hidden=true; pergunta();
 });
 
-const salvo=get(); if(salvo&&salvo.resp) mostrarPronto(salvo); else checar();
+const salvo=get();
+if(salvo&&salvo.nome){estado=salvo; estado.resp=estado.resp||{}; $('t-nome').closest('section').hidden=true; if(estado.enviado) mostrarPronto(estado); else pergunta();}
+else checar();
 }
 </script>
 </body>

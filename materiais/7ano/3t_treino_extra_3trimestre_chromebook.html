@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino Extra · 3º Trimestre · 7º Ano</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color:#1F2937; margin:0; background:#EEF2F7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 0 40px; }
+  header.capa { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #3B82F6 100%); color:#fff; padding: 20px 26px 16px; }
+  header.capa .linha { font-size: 11.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+  header.capa h1 { margin: 5px 0 2px; font-size: 24px; }
+  header.capa h2 { margin: 0; font-size: 14px; font-weight: normal; opacity:.92; }
+  .card { background:#fff; margin: 16px 16px 0; border-radius: 12px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(30,58,138,.08); }
+  h3 { color:#1E3A8A; margin: 0 0 10px; font-size: 19px; }
+  p { font-size: 15px; line-height: 1.55; margin: 8px 0; }
+  label { display:block; font-weight:bold; font-size:14px; color:#1E3A8A; margin: 14px 0 5px; }
+  select, input[type=text] { width:100%; font-size:16px; padding: 10px 12px; border:2px solid #CBD5E1; border-radius:8px; background:#fff; }
+  select:focus, input:focus { outline:none; border-color:#2563EB; }
+  button { font-size:16px; font-weight:bold; border:none; border-radius:9px; padding: 12px 20px; cursor:pointer; }
+  .btn { background:#1E3A8A; color:#fff; }
+  .btn:disabled { background:#94A3B8; cursor:not-allowed; }
+  .btn.verde { background:#166534; }
+  .btn.claro { background:#E2E8F0; color:#1E3A8A; }
+  .linha-btn { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  a.link { color:#2563EB; font-size:14px; cursor:pointer; text-decoration:underline; display:inline-block; margin-top:8px; }
+
+  .auto { position:relative; }
+  .sugestoes { position:absolute; left:0; right:0; top:100%; background:#fff; border:2px solid #2563EB; border-top:none; border-radius:0 0 8px 8px; z-index:5; max-height:260px; overflow-y:auto; }
+  .sugestoes div { padding:10px 12px; font-size:15.5px; cursor:pointer; border-top:1px solid #E5E7EB; }
+  .sugestoes div:hover, .sugestoes div.ativa { background:#EFF6FF; color:#1E3A8A; }
+  .sugestoes .vazio { color:#64748B; cursor:default; }
+  .escolhido { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F0FDF4; border:2px solid #86EFAC; border-radius:8px; padding:10px 12px; font-size:16px; color:#166534; font-weight:bold; }
+  .escolhido a { font-weight:normal; font-size:14px; color:#166534; text-decoration:underline; cursor:pointer; }
+
+  .faixa { border-radius:10px; padding:10px 14px; font-size:14.5px; margin-bottom:14px; }
+  .faixa.vermelha { border:3px solid #C0392B; background:#FDF1F0; color:#7F1D1D; }
+  .faixa.vermelha b { color:#C0392B; }
+  .faixa.azul { border:3px solid #1E3A8A; background:#EFF6FF; color:#1E3A8A; }
+  .etiqueta { font-size:12.5px; color:#64748B; font-weight:bold; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px; }
+  .senha { margin-top:0; border:2px dashed #2563EB; border-radius:10px; padding:14px 16px; background:#FAFCFF; }
+  .senha .tt { font-size:13px; font-weight:bold; color:#2563EB; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
+  .senha .sub-tt { font-size:13px; color:#64748B; margin:-2px 0 4px; }
+  .enun { font-size:17px; line-height:1.6; margin: 6px 0 12px; }
+  .enun b { color:#1E3A8A; background:#EFF6FF; padding:0 4px; border-radius:4px; }
+  .resp-linha { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .resp-linha input { flex:1; min-width:140px; font-size:20px; text-align:center; }
+  .unid { font-size:17px; font-weight:bold; color:#1E3A8A; }
+  .msg { margin-top:14px; padding:11px 14px; border-radius:9px; font-size:15px; display:none; }
+  .msg.erro { display:block; background:#FEF2F2; border:2px solid #FCA5A5; color:#991B1B; }
+  .msg.certo { display:block; background:#F0FDF4; border:2px solid #86EFAC; color:#166534; }
+  .dica { display:none; margin-top:10px; background:#FEF7EE; border-left:4px solid #E67E22; border-radius:0 8px 8px 0; padding:9px 13px; font-size:14.5px; color:#7C2D12; }
+  .dica b { color:#B9651A; }
+  .seu { font-size:12.5px; color:#64748B; margin-top:12px; }
+  .final { text-align:center; }
+  .final .grande { font-size:54px; line-height:1; color:#16A34A; margin:6px 0; }
+  .final .dados { display:inline-block; text-align:left; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:12px 18px; margin:12px 0; font-size:15.5px; line-height:1.8; }
+  .envio { font-size:14px; margin-top:6px; }
+  .envio.ok { color:#166534; } .envio.falha { color:#991B1B; }
+  .oculto { display:none !important; }
+  .opcoes { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .opcoes button { text-align:left; background:#fff; color:#1F2937; border:2px solid #CBD5E1; font-weight:normal; font-size:16px; padding:11px 14px; }
+  .opcoes button:hover:not(:disabled) { border-color:#2563EB; background:#EFF6FF; }
+  .opcoes button.errada { border-color:#FCA5A5; background:#FEF2F2; color:#991B1B; }
+  .opcoes button.correta { border-color:#16A34A; background:#F0FDF4; color:#166534; font-weight:bold; }
+  .opcoes button:disabled { cursor:default; }
+  .xy { display:flex; align-items:center; gap:6px; font-size:24px; font-weight:bold; color:#1E3A8A; }
+  .xy input { width:110px; font-size:20px; text-align:center; }
+  .pre { font-size:17px; font-weight:bold; color:#1E3A8A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="capa">
+  <div class="linha">Matemática · 7º Ano · 3º Trimestre · Interativo</div>
+  <h1>Treino Extra</h1>
+  <h2>Perguntas dos conteúdos do trimestre, do mais fácil ao mais difícil</h2>
+</header>
+
+<!-- ============ IDENTIFICAÇÃO ============ -->
+<section id="tela-id" class="card">
+  <h3>Antes de começar</h3>
+  <p>Escolha a sua turma e o seu nome. Quando você terminar, o resultado vai direto para o professor.</p>
+  <label for="turma">Turma</label>
+  <select id="turma">
+    <option value="">Escolha a turma</option>
+    <option value="7A MAT">7º A</option>
+  </select>
+
+  <div id="bloco-nome" class="oculto">
+    <label for="busca">Seu nome</label>
+    <div class="auto" id="caixa-busca">
+      <input type="text" id="busca" autocomplete="off" placeholder="Digite as primeiras letras do seu nome">
+      <div class="sugestoes oculto" id="sugestoes"></div>
+    </div>
+    <div class="escolhido oculto" id="escolhido"><span id="escolhido-nome"></span><a id="trocar">trocar</a></div>
+    <a class="link" id="nao-esta">Meu nome não está na lista</a>
+  </div>
+
+  <div id="bloco-livre" class="oculto">
+    <label for="nome-livre">Digite seu nome completo</label>
+    <input type="text" id="nome-livre" autocomplete="off">
+    <a class="link" id="voltar-lista">Voltar para a lista de nomes</a>
+  </div>
+
+  <div id="aviso-continuar" class="oculto" style="margin-top:16px;">
+    <div class="item" style="border-left:4px solid #2563EB;background:#F2F7FC;border-radius:0 8px 8px 0;padding:9px 13px;font-size:15px;">Você já tinha começado esta atividade neste Chromebook. Pode continuar de onde parou, com os mesmos números.</div>
+  </div>
+  <div class="linha-btn">
+    <button class="btn" id="btn-comecar" disabled>Começar</button>
+    <button class="btn claro oculto" id="btn-continuar">Continuar de onde parei</button>
+  </div>
+</section>
+
+<!-- ============ ETAPAS ============ -->
+<section id="tela-etapa" class="card oculto">
+  <div id="faixa"></div>
+  <div id="area-pergunta">
+    <div class="senha" id="caixa-senha">
+      <div class="tt" id="pergunta-tt"></div>
+      <div class="sub-tt" id="pergunta-sub"></div>
+      <div class="enun" id="enun"></div>
+      <div class="resp-linha" id="linha-num">
+        <span class="pre" id="pre"></span>
+        <input type="text" id="resp" inputmode="decimal" autocomplete="off" placeholder="sua resposta">
+        <span class="unid" id="unid"></span>
+      </div>
+      <div class="xy oculto" id="linha-xy">( <input type="text" id="rx" inputmode="numeric" autocomplete="off" placeholder="x"> ; <input type="text" id="ry" inputmode="numeric" autocomplete="off" placeholder="y"> )</div>
+      <div class="opcoes oculto" id="opcoes"></div>
+      <div class="linha-btn" id="linha-conferir">
+        <button class="btn" id="btn-conferir">Conferir</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="dica" id="dica"></div>
+      <div class="seu" id="seu"></div>
+    </div>
+  </div>
+
+  <div class="linha-btn" style="justify-content:space-between;">
+    <button class="btn claro oculto" id="btn-voltar">← Voltar</button>
+    <button class="btn verde oculto" id="btn-avancar">Continuar</button>
+  </div>
+  <div class="seu" id="aviso-revisao" style="display:none;">Você está revendo uma questão que já respondeu. Use "Avançar" para voltar até onde parou.</div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section id="tela-fim" class="card final oculto">
+  <div class="grande">✔</div>
+  <h3>Treino concluído!</h3>
+  <div class="dados" id="fim-dados"></div>
+  <div class="envio" id="fim-envio">Enviando resultado ao professor…</div>
+  <div class="linha-btn" style="justify-content:center;"><button class="btn claro oculto" id="btn-reenviar">Tentar enviar de novo</button></div>
+  <p style="font-size:14px;color:#64748B;">Mostre esta tela ao professor. Bom estudo!</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var CHAVE = 'icaro7_treino_extra_3tri_v1';
+  var ATIVIDADE = '7º Ano · Treino Extra 3º Trimestre (interativo)';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd0cya9DeEyUh4d1lMecTy3W5P5zJR-uEUeYryzR0U8wyIyTw/formResponse';
+  var CAMPOS = { nome:'entry.92939802', turma:'entry.1767871945', atividade:'entry.495326704', resultado:'entry.664553886' };
+
+  var LISTAS = {
+    '7A MAT': ['Ana Clara Martins Mielezarski','Ana Lauren dos Santos Lombardo','Antônia Vaz Rybarczik','Antônio Oliveira C. de Medeiros','Bernardo Matheus Marques','Davi Lucas Dalaroza Medeiros','Davi Machado Lemos Larcen','Eduarda Specht Martins','Eduardo Nunes Ramos','Guilherme Vicennti Vargas da Silva','Gustavo Accinelli Teixeira','Isabelli da Silva de Araújo','Isabelly de Souza Dullius','João Victor Ibias dos Santos','Leonardo Scholl Feldmann','Lorenzo Vidal Berwanger','Luan de Oliveira Picáz','Luis Otavio Borges Marx','Maiele Rohde Rodrigues','Maria Luiza Oliveira Machado','Millena Bitencourt de O. Alves','Murilo Nunes Souza','Murilo Vianna dos Santos','Naomi Magnolia de Limas Maier','Nicolas Umbersbach Coelho','Rafael Narcizo das Neves da Silva','Samuel Rossano','Shadia Fahed Azevedo Hamad','Sofia Stumpf Santana','Valentina Marques Duzac']
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function rint(min,max){ return min + Math.floor(Math.random()*(max-min+1)); }
+  function fmt(n){ return n.toLocaleString('pt-BR'); }
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  function embaralhar(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function sinal(n){ return n<0 ? '−'+Math.abs(n) : ''+n; }
+  function ponto(a,b){ return '('+sinal(a)+' ; '+sinal(b)+')'; }
+
+  function mc(t, certa, erradas, d){ return {tipo:'mc', t:t, r:certa, ops:embaralhar([certa].concat(erradas)), d:d}; }
+  function eqLados(){
+    var x,p,q,r,s;
+    do{ x=rint(3,14); p=rint(2,4); r=p+rint(1,3); q=rint(2,18); s=r*x-(p*x+q); }while(s<1);
+    return {x:x,p:p,q:q,r:r,s:s,v:p*x+q};
+  }
+
+  // ================= 20 QUESTÕES, DO MAIS FÁCIL AO MAIS DIFÍCIL =================
+  var ANTES = ' (Deixe o π na resposta: digite só o número que fica antes do π.)';
+  function R(x){ return Math.round(x*1000)/1000; }
+  function lado(a,b,c){ return a+', '+b+' e '+c; }
+  function gerar(){
+    var Q=[], a,b,c,d,n,k,x,r,e,h,B;
+
+    // ---- fáceis ----
+    do{ a=rint(50,130); }while(a===90);
+    Q.push({ t:'Duas retas paralelas são cortadas por uma transversal. Um ângulo <b>colateral interno</b> mede <b>'+a+'°</b>. Quanto mede o outro ângulo colateral interno?', r:180-a, u:'°',
+      d:'Colaterais internos entre paralelas somam 180°. Faça 180 − '+a+'.' });
+
+    a=rint(35,85); b=rint(30,80);
+    Q.push({ t:'Dois ângulos internos de um triângulo medem <b>'+a+'°</b> e <b>'+b+'°</b>. Quanto mede o terceiro ângulo?', r:180-a-b, u:'°',
+      d:'Os três ângulos internos de um triângulo somam 180°. Faça 180 − '+a+' − '+b+'.' });
+
+    do{ a=rint(6,15); b=rint(4,12); }while(a===b);
+    Q.push({ t:'Um terreno retangular mede <b>'+a+' m</b> por <b>'+b+' m</b>. Qual é a área dele?', r:a*b, u:'m²',
+      d:'Área do retângulo = comprimento × largura.' });
+
+    a=rint(4,12); b=rint(3,10); c=rint(3,10);
+    Q.push({ t:'Uma caixa em forma de bloco retangular mede <b>'+a+' cm</b> × <b>'+b+' cm</b> × <b>'+c+' cm</b>. Qual é o volume dela?', r:a*b*c, u:'cm³',
+      d:'Multiplique as três medidas.' });
+
+    (function(){
+      var s1=rint(4,9), s2=rint(s1,11), s3=rint(s2,s1+s2-1);
+      var certa=lado(s1,s2,s3), err=[], tries=0;
+      while(err.length<4 && tries<80){
+        tries++;
+        var p=rint(2,8), q=rint(p,10), t=p+q+rint(0,4), op=lado(p,q,t);
+        if(op!==certa && err.indexOf(op)<0) err.push(op);
+      }
+      Q.push(mc('Qual destas medidas, em cm, <b>forma um triângulo</b>?', certa, err,
+        'O maior lado precisa ser menor que a soma dos outros dois.'));
+    })();
+
+    r=rint(4,15);
+    Q.push({ t:'A roda de uma bicicleta tem <b>'+r+' cm</b> de raio. Qual é o comprimento dela?'+ANTES, r:2*r, u:'π cm',
+      d:'Comprimento = 2 × π × raio = 2 × '+r+' × π.' });
+
+    // ---- intermediárias ----
+    a=rint(40,80); b=rint(30,70);
+    Q.push({ t:'Dois ângulos internos de um triângulo medem <b>'+a+'°</b> e <b>'+b+'°</b>. Quanto mede o <b>ângulo externo</b> do terceiro vértice?', r:a+b, u:'°',
+      d:'O ângulo externo é a soma dos dois ângulos internos que não ficam ao lado dele.' });
+
+    do{ b=rint(6,18); h=rint(4,14); }while((b*h)%2!==0);
+    Q.push({ t:'Um painel em forma de triângulo tem base de <b>'+b+' cm</b> e altura de <b>'+h+' cm</b>. Qual é a área dele?', r:b*h/2, u:'cm²',
+      d:'Área do triângulo = base × altura ÷ 2.' });
+
+    do{ B=rint(8,18); b=rint(3,B-2); h=rint(3,10); }while(((B+b)*h)%2!==0);
+    Q.push({ t:'Um trapézio tem base maior de <b>'+B+' cm</b>, base menor de <b>'+b+' cm</b> e altura de <b>'+h+' cm</b>. Qual é a área dele?', r:(B+b)*h/2, u:'cm²',
+      d:'Área do trapézio = (base maior + base menor) × altura ÷ 2.' });
+
+    a=pick([40,50,60,80,100]); b=pick([20,25,30,40,50]); c=pick([20,30,40,50]);
+    Q.push({ t:'Um aquário mede <b>'+a+' cm</b> de comprimento, <b>'+b+' cm</b> de largura e <b>'+c+' cm</b> de altura. Quantos litros de água cabem nele?', r:R(a*b*c/1000), u:'litros',
+      d:'Atalho: divida cada medida por 10 (vira dm) e multiplique. O resultado já sai em litros (1 dm³ = 1 L).' });
+
+    n=pick([6,8,9,10,12,15,18,20,24,30,36]);
+    Q.push({ t:'Um polígono regular tem <b>'+n+' lados</b>. Quanto mede cada ângulo interno?', r:180*(n-2)/n, u:'°',
+      d:'Soma dos internos = ('+n+' − 2) × 180. Depois divida por '+n+'.' });
+
+    r=pick([10,15,20,25,30,35]); n=rint(2,6);
+    Q.push({ t:'Uma roda de raio <b>'+r+' cm</b> dá <b>'+n+' voltas completas</b>, andando em linha reta. Quantos centímetros ela anda?'+ANTES, r:2*r*n, u:'π cm',
+      d:'Uma volta mede 2 × π × '+r+'. Multiplique por '+n+' voltas.' });
+
+    d=2*rint(4,14);
+    Q.push({ t:'Um prato redondo tem <b>'+d+' cm</b> de diâmetro. Qual é a área dele?'+ANTES, r:(d/2)*(d/2), u:'π cm²',
+      d:'Raio = diâmetro ÷ 2. Área = π × raio × raio.' });
+
+    // ---- mais difíceis ----
+    (function(){
+      var x2,a1,a2,b1,b2;
+      do{ x2=rint(10,30); a1=rint(2,5); a2=rint(2,5); b1=rint(5,25); b2=180-(a1+a2)*x2-b1; }while(b2<5||b2>40);
+      var A1=a1*x2+b1, A2=a2*x2+b2;
+      Q.push({ t:'Duas retas paralelas são cortadas por uma transversal. Dois ângulos colaterais internos medem <b>('+a1+'x + '+b1+')°</b> e <b>('+a2+'x + '+b2+')°</b>. Quanto mede o <b>maior</b> deles?', r:Math.max(A1,A2), u:'°',
+        d:'Colaterais internos somam 180: ('+a1+'x + '+b1+') + ('+a2+'x + '+b2+') = 180. Ache x e calcule os dois ângulos.' });
+    })();
+
+    (function(){
+      var x2=rint(15,35), d1=pick([10,15,20,25,30]), d2=180-4*x2-d1;
+      Q.push({ t:'Os ângulos internos de um triângulo medem <b>x°</b>, <b>(x + '+d1+')°</b> e <b>(2x + '+d2+')°</b>. Quanto mede o <b>maior</b> deles?', r:Math.max(x2+d1, 2*x2+d2), u:'°',
+        d:'A soma é 180: x + (x + '+d1+') + (2x + '+d2+') = 180. Ache x e calcule os três ângulos.' });
+    })();
+
+    (function(){
+      var A=rint(6,10), Bm=rint(3,4), jc=pick([[1,2],[2,2],[1,1]]), kk=rint(8,20);
+      Q.push({ t:'Uma parede mede <b>'+A+' m</b> por <b>'+Bm+' m</b> e tem uma janela de <b>'+jc[0]+' m</b> por <b>'+jc[1]+' m</b>. O pintor cobra <b>R$ '+kk+'</b> por metro quadrado pintado (a janela não é pintada). Quanto custa pintar a parede?', r:(A*Bm-jc[0]*jc[1])*kk, pre:'R$', u:'',
+        d:'Área da parede − área da janela. Depois multiplique o resultado por '+kk+'.' });
+    })();
+
+    (function(){
+      var A=rint(2,5), Bm=rint(2,5), C=rint(1,2), vaz=pick([100,200,250,500]);
+      Q.push({ t:'Um tanque em forma de bloco retangular mede <b>'+A+' m</b> de comprimento, <b>'+Bm+' m</b> de largura e <b>'+C+' m</b> de altura. Uma torneira enche <b>'+vaz+' litros por minuto</b>. Quantos minutos ela leva para encher o tanque todo?', r:A*Bm*C*1000/vaz, u:'min',
+        d:'Volume em m³ = '+A+' × '+Bm+' × '+C+'. Cada 1 m³ tem 1 000 litros. Divida o total de litros por '+vaz+'.' });
+    })();
+
+    // ---- complexas (2 a 4 etapas) ----
+    k=rint(3,12);
+    Q.push({ t:'Uma circunferência tem comprimento de <b>'+(2*k)+'π cm</b>. Se o raio dela <b>dobrar</b>, qual passa a ser a área do círculo?'+ANTES, r:4*k*k, u:'π cm²',
+      d:'Do comprimento ache o raio (2 × π × raio = '+(2*k)+'π). Dobre o raio e calcule π × raio × raio.' });
+
+    (function(){
+      var D=2*rint(5,12), dd=2*rint(1,4);
+      Q.push({ t:'Uma peça circular de metal tem <b>'+D+' cm</b> de diâmetro e um furo central de <b>'+dd+' cm</b> de diâmetro. Qual é a área de metal da peça?'+ANTES, r:(D/2)*(D/2)-(dd/2)*(dd/2), u:'π cm²',
+        d:'Ache o raio da peça e o raio do furo (diâmetro ÷ 2). Calcule as duas áreas em π e subtraia.' });
+    })();
+
+    n=pick([8,9,10,12,15,18,20]);
+    Q.push({ t:'Cada ângulo interno de um polígono regular mede <b>'+(180-360/n)+'°</b>. Quantas <b>diagonais</b> esse polígono tem?', r:n*(n-3)/2, u:'diagonais',
+      d:'Ângulo externo = 180 − '+(180-360/n)+'. Número de lados = 360 ÷ ângulo externo. Diagonais = n × (n − 3) ÷ 2.' });
+
+    return Q;
+  }
+
+  var ETAPAS=[], TOT=0;
+  function montarEtapas(){
+    ETAPAS=[{k:'aviso'}];
+    for(var i=0;i<E.q.length;i++){ ETAPAS.push({k:'q',n:i}); }
+    TOT=E.q.length;
+  }
+
+  var E=null, ver=0;
+  function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(E)); }catch(e){} }
+  function carregar(){ try{ var s=localStorage.getItem(CHAVE); return s?JSON.parse(s):null; }catch(e){ return null; } }
+  function mostrar(id){ ['tela-id','tela-etapa','tela-fim'].forEach(function(t){ $(t).classList.toggle('oculto', t!==id); }); window.scrollTo(0,0); }
+
+  var escolhido='', modoLivre=false, ativa=-1;
+  function atualizarBotao(){
+    var ok = $('turma').value && (modoLivre ? $('nome-livre').value.trim().length>2 : !!escolhido);
+    $('btn-comecar').disabled=!ok;
+  }
+  function limparEscolha(){
+    escolhido=''; $('escolhido').classList.add('oculto'); $('caixa-busca').classList.remove('oculto');
+    $('busca').value=''; $('sugestoes').classList.add('oculto'); atualizarBotao();
+  }
+  function escolher(nome){
+    escolhido=nome; $('escolhido-nome').textContent=nome;
+    $('escolhido').classList.remove('oculto'); $('caixa-busca').classList.add('oculto');
+    $('sugestoes').classList.add('oculto'); atualizarBotao();
+  }
+  function sugerir(){
+    var q=norm($('busca').value.trim()), box=$('sugestoes'); box.innerHTML=''; ativa=-1;
+    if(!q){ box.classList.add('oculto'); return; }
+    var lista=LISTAS[$('turma').value]||[];
+    var achados=lista.filter(function(n){ return (' '+norm(n)).indexOf(' '+q)>=0; }).slice(0,8);
+    if(!achados.length){ var d=document.createElement('div'); d.className='vazio'; d.textContent='Nenhum nome encontrado. Confira a turma ou use "Meu nome não está na lista".'; box.appendChild(d); }
+    achados.forEach(function(n){ var d=document.createElement('div'); d.textContent=n; d.addEventListener('mousedown',function(e){ e.preventDefault(); escolher(n); }); box.appendChild(d); });
+    box.classList.remove('oculto');
+  }
+  $('turma').addEventListener('change', function(){
+    modoLivre=false; $('bloco-livre').classList.add('oculto');
+    $('bloco-nome').classList.toggle('oculto', !this.value);
+    limparEscolha(); if(this.value) $('busca').focus();
+  });
+  $('busca').addEventListener('input', function(){ escolhido=''; atualizarBotao(); sugerir(); });
+  $('busca').addEventListener('keydown', function(e){
+    var itens=$('sugestoes').querySelectorAll('div:not(.vazio)');
+    if(e.key==='ArrowDown' && itens.length){ ativa=Math.min(ativa+1,itens.length-1); e.preventDefault(); }
+    else if(e.key==='ArrowUp' && itens.length){ ativa=Math.max(ativa-1,0); e.preventDefault(); }
+    else if(e.key==='Enter' && ativa>=0 && itens[ativa]){ escolher(itens[ativa].textContent); e.preventDefault(); return; }
+    else return;
+    itens.forEach(function(d,i){ d.classList.toggle('ativa', i===ativa); });
+  });
+  $('busca').addEventListener('blur', function(){ setTimeout(function(){ $('sugestoes').classList.add('oculto'); },150); });
+  $('busca').addEventListener('focus', function(){ if(this.value.trim()) sugerir(); });
+  $('trocar').addEventListener('click', function(){ limparEscolha(); $('busca').focus(); });
+  $('nao-esta').addEventListener('click', function(){ modoLivre=true; $('bloco-nome').classList.add('oculto'); $('bloco-livre').classList.remove('oculto'); $('nome-livre').focus(); atualizarBotao(); });
+  $('voltar-lista').addEventListener('click', function(){ modoLivre=false; $('bloco-livre').classList.add('oculto'); $('bloco-nome').classList.remove('oculto'); limparEscolha(); });
+  $('nome-livre').addEventListener('input', atualizarBotao);
+
+  $('btn-comecar').addEventListener('click', function(){
+    E={ turma:$('turma').value, nome: modoLivre ? $('nome-livre').value.trim() : escolhido,
+        q:gerar(), p:0, erros:0, tent:0, resolvido:false, enviado:false };
+    montarEtapas(); salvar(); abrirEtapa();
+  });
+  $('btn-continuar').addEventListener('click', function(){ montarEtapas(); if(E.p>=ETAPAS.length) finalizar(); else abrirEtapa(); });
+
+  function tipoResposta(t){
+    $('linha-num').classList.toggle('oculto', t!=='num');
+    $('linha-xy').classList.toggle('oculto', t!=='xy');
+    $('opcoes').classList.toggle('oculto', t!=='mc');
+    $('linha-conferir').classList.toggle('oculto', t==='mc');
+  }
+
+  function abrirEtapa(idx){
+    ver = (typeof idx==='number') ? idx : E.p;
+    var revisao = ver < E.p, s=ETAPAS[ver];
+    mostrar('tela-etapa');
+    $('btn-voltar').classList.toggle('oculto', ver===0);
+    $('aviso-revisao').style.display = revisao ? 'block' : 'none';
+    $('msg').className='msg'; $('msg').textContent='';
+    $('btn-avancar').classList.add('oculto');
+
+    if(s.k==='aviso'){
+      $('faixa').innerHTML='<div class="faixa azul" style="font-size:15.5px;line-height:1.65;"><h3 style="margin-top:0;">Como funciona</h3><p style="margin:0 0 8px;">As perguntas começam bem fáceis e vão ficando mais difíceis aos poucos. Leia cada uma com calma, resolva no caderno e depois responda aqui. Você só avança quando acertar.</p><p style="margin:0;">Os números foram <b>sorteados só para você</b>: a resposta do colega não serve no seu Chromebook.</p></div>';
+      $('caixa-senha').classList.add('oculto');
+      $('btn-avancar').textContent = revisao ? 'Avançar' : 'Começar';
+      $('btn-avancar').classList.remove('oculto');
+      return;
+    }
+    $('caixa-senha').classList.remove('oculto');
+
+    var q=E.q[s.n];
+    $('faixa').innerHTML= q.tipo==='mc' ? '<div class="faixa vermelha" style="padding:7px 12px;font-size:13.5px;"><b>Anote no caderno</b> a resposta e o porquê.</div>' : '<div class="faixa vermelha" style="padding:7px 12px;font-size:13.5px;"><b>Resolva no caderno</b> antes de responder.</div>';
+    $('pergunta-tt').textContent='Questão';
+    $('pergunta-sub').textContent = q.tipo==='mc' ? 'Clique na alternativa certa.' : 'Faça a conta no caderno antes de responder.';
+    $('enun').innerHTML=q.t;
+    $('dica').innerHTML='<b>Dica:</b> '+q.d;
+    $('seu').textContent='Os números desta questão foram sorteados só para você.';
+    var ultima = ver===ETAPAS.length-1;
+    $('btn-avancar').textContent = 'Continuar';
+    if(revisao) $('btn-avancar').textContent='Avançar';
+    var feito = revisao || E.resolvido;
+
+    if(q.tipo==='mc'){
+      tipoResposta('mc');
+      var box=$('opcoes'); box.innerHTML='';
+      q.ops.forEach(function(o){
+        var b=document.createElement('button'); b.type='button'; b.textContent=o;
+        if(feito){ b.disabled=true; if(o===q.r) b.className='correta'; }
+        else b.addEventListener('click', function(){ conferirMC(b,o); });
+        box.appendChild(b);
+      });
+    } else if(q.tipo==='xy'){
+      tipoResposta('xy');
+      $('rx').value = feito ? q.r[0] : ''; $('ry').value = feito ? q.r[1] : '';
+      $('rx').disabled=feito; $('ry').disabled=feito;
+    } else {
+      tipoResposta('num');
+      $('pre').textContent=q.pre||''; $('unid').textContent=q.u||'';
+      $('resp').value = feito ? fmt(q.r) : ''; $('resp').disabled=feito;
+    }
+
+    if(feito){
+      $('btn-conferir').classList.add('oculto');
+      $('msg').className='msg certo'; $('msg').textContent='Certo!'; $('dica').style.display='none';
+      $('btn-avancar').classList.remove('oculto');
+    } else {
+      $('btn-conferir').classList.remove('oculto');
+      $('dica').style.display = E.tent>=2 ? 'block' : 'none';
+      if(q.tipo==='xy') $('rx').focus(); else if(q.tipo!=='mc') $('resp').focus();
+    }
+  }
+
+  function questaoAtual(){ var s=ETAPAS[E.p]; return E.q[s.n]; }
+  function lerNumero(txt){
+    var t=String(txt).replace(/−/g,'-').replace(/[^\d,.\-]/g,'');
+    if(t.indexOf(',')>=0) t=t.replace(/\./g,'').replace(',', '.');
+    else if(/^-?\d{1,3}(\.\d{3})+$/.test(t)) t=t.replace(/\./g,'');
+    var m=t.match(/^-?\d+(\.\d+)?/); return m?parseFloat(m[0]):NaN;
+  }
+  function acertou(txt){
+    E.resolvido=true; salvar();
+    $('msg').className='msg certo'; $('msg').textContent='Certo! '+txt;
+    $('dica').style.display='none';
+    $('btn-conferir').classList.add('oculto'); $('btn-avancar').classList.remove('oculto');
+  }
+  function errou(){
+    E.erros++; E.tent++; salvar();
+    $('msg').className='msg erro';
+    $('msg').textContent = E.tent>=2 ? 'Ainda não. Leia a dica abaixo e refaça no caderno.' : 'Ainda não. Confira a resolução no caderno e tente de novo.';
+    if(E.tent>=2) $('dica').style.display='block';
+  }
+  function conferir(){
+    var q=questaoAtual();
+    if(q.tipo==='xy'){
+      var x=lerNumero($('rx').value), y=lerNumero($('ry').value);
+      if(isNaN(x)||isNaN(y)){ $('msg').className='msg erro'; $('msg').textContent='Preencha o x e o y.'; return; }
+      if(x===q.r[0] && y===q.r[1]){ $('rx').disabled=true; $('ry').disabled=true; acertou(ponto(q.r[0],q.r[1])+'.'); }
+      else { errou(); $('rx').select(); }
+      return;
+    }
+    var v=lerNumero($('resp').value);
+    if(isNaN(v)){ $('msg').className='msg erro'; $('msg').textContent='Digite um número.'; return; }
+    if(Math.abs(v-q.r)<1e-9){ $('resp').disabled=true; acertou((q.pre?q.pre+' ':'')+fmt(q.r)+(q.u?' '+q.u:'')+'.'); }
+    else { errou(); $('resp').select(); }
+  }
+  function conferirMC(btn, op){
+    var q=questaoAtual();
+    if(op===q.r){
+      Array.prototype.forEach.call($('opcoes').children, function(b){ b.disabled=true; });
+      btn.className='correta'; acertou('');
+    } else { btn.className='errada'; btn.disabled=true; errou(); }
+  }
+  $('btn-conferir').addEventListener('click', conferir);
+  ['resp','rx','ry'].forEach(function(id){
+    $(id).addEventListener('keydown', function(e){
+      if(e.key!=='Enter') return;
+      if(id==='rx' && !$('ry').value){ $('ry').focus(); return; }
+      e.preventDefault();
+      if($('btn-avancar').classList.contains('oculto')) conferir();
+    });
+  });
+  function avancar(){
+    E.p++; E.tent=0; E.resolvido=false; salvar();
+    if(E.p>=ETAPAS.length) finalizar(); else abrirEtapa(E.p);
+  }
+  $('btn-avancar').addEventListener('click', function(){ if(ver<E.p) abrirEtapa(ver+1); else avancar(); });
+  $('btn-voltar').addEventListener('click', function(){ if(ver>0) abrirEtapa(ver-1); });
+
+  function resultadoTexto(){
+    return 'Treino concluído · '+E.erros+(E.erros===1?' tentativa errada':' tentativas erradas');
+  }
+  function finalizar(){
+    mostrar('tela-fim');
+    var agora=new Date();
+    $('fim-dados').innerHTML='<b>Nome:</b> '+E.nome+'<br><b>Turma:</b> '+E.turma.replace(' MAT','')+'<br><b>Tentativas erradas:</b> '+E.erros+'<br><b>Data:</b> '+agora.toLocaleDateString('pt-BR')+' '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    if(E.enviado){ $('fim-envio').className='envio ok'; $('fim-envio').textContent='Resultado já enviado ao professor.'; }
+    else enviar();
+  }
+  function enviarPorFormulario(d, pronto){
+    var nomeFrame='envio_'+Date.now();
+    var ifr=document.createElement('iframe'); ifr.name=nomeFrame; ifr.style.display='none';
+    var f=document.createElement('form'); f.method='POST'; f.action=FORM; f.target=nomeFrame; f.style.display='none';
+    d.forEach(function(v,k){ var i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i); });
+    var feito=false; function fim(ok){ if(feito) return; feito=true; pronto(ok); }
+    ifr.addEventListener('load', function(){ fim(true); });
+    setTimeout(function(){ fim(true); }, 4000);
+    document.body.appendChild(ifr); document.body.appendChild(f);
+    try{ f.submit(); }catch(e){ fim(false); }
+  }
+  function enviar(){
+    $('btn-reenviar').classList.add('oculto');
+    $('fim-envio').className='envio'; $('fim-envio').textContent='Enviando resultado ao professor…';
+    var d=new URLSearchParams();
+    d.append(CAMPOS.nome,E.nome); d.append(CAMPOS.turma,E.turma); d.append(CAMPOS.atividade,ATIVIDADE); d.append(CAMPOS.resultado,resultadoTexto());
+    function ok(){ E.enviado=true; salvar(); $('fim-envio').className='envio ok'; $('fim-envio').textContent='Resultado enviado ao professor.'; }
+    function falha(){ $('fim-envio').className='envio falha'; $('fim-envio').textContent='Não foi possível enviar agora. Verifique a internet e tente de novo.'; $('btn-reenviar').classList.remove('oculto'); }
+    fetch(FORM,{method:'POST',mode:'no-cors',body:d}).then(ok).catch(function(){
+      enviarPorFormulario(d, function(sucesso){ if(sucesso) ok(); else falha(); });
+    });
+  }
+  $('btn-reenviar').addEventListener('click', enviar);
+
+  var salvo=carregar();
+  if(salvo && salvo.q && salvo.nome){
+    E=salvo;
+    $('aviso-continuar').classList.remove('oculto');
+    $('btn-continuar').classList.remove('oculto');
+    $('btn-continuar').textContent='Continuar como '+salvo.nome.split(' ')[0];
+  }
+})();
+</script>
+</body>
+</html>

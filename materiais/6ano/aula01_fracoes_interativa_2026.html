@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Aula 01 – Frações</title><style>
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "EMEF Ceará – Rede Municipal de Canoas · Matemática 6º ano · 2026";
+    font-family: 'Lato', sans-serif; font-size: 7.5pt; color: #8a94a6;
+  }
+  @bottom-right {
+    content: "Página " counter(page) " de " counter(pages);
+    font-family: 'Lato', sans-serif; font-size: 7.5pt; color: #8a94a6;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Lato', 'DejaVu Sans', sans-serif;
+  font-size: 10pt; line-height: 1.5; color: #1f2937; margin: 0;
+}
+
+/* ---------- HERO (só página 1) ---------- */
+.hero {
+  background: linear-gradient(105deg, #1e3a8a 0%, #2563eb 100%);
+  border-radius: 12px; padding: 16px 22px 18px; color: #fff; margin-bottom: 12px;
+}
+.hero .eyebrow {
+  font-size: 7.5pt; letter-spacing: 1.8px; text-transform: uppercase;
+  color: #bfdbfe; font-weight: 700;
+}
+.hero .eyebrow.right { float: right; }
+.hero h1 { font-size: 21pt; font-weight: 900; margin: 6px 0 2px; letter-spacing: -0.3px; }
+.hero .sub { font-size: 10pt; color: #dbeafe; margin-bottom: 10px; }
+.hero .chips { }
+.hero .chip {
+  display: inline-block; border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px; padding: 2px 12px; font-size: 8pt;
+  color: #eff6ff; margin-right: 6px;
+}
+
+/* ---------- IDENTIFICAÇÃO ---------- */
+.ident { display: flex; gap: 8px; margin-bottom: 12px; }
+.ident .f {
+  border: 1px solid #d8dee9; border-radius: 8px; padding: 9px 12px;
+  font-size: 9pt; color: #1e3a8a; font-weight: 700;
+}
+.ident .f span { color: #1f2937; font-weight: 400; }
+.ident .f.nome { flex: 2.1; }
+.ident .f.turma { flex: 1; }
+.ident .f.data { flex: 1.15; }
+.ul { border-bottom: 1px solid #94a3b8; display: inline-block; }
+
+/* ---------- CALLOUTS ---------- */
+.callout {
+  border-left: 4px solid #2563eb; background: #eff6ff;
+  border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 10px 0;
+}
+.callout .t { font-weight: 800; color: #1e3a8a; font-size: 10pt; margin-bottom: 3px; }
+.callout.green { border-left-color: #16a34a; background: #f0fdf4; }
+.callout.green .t { color: #15803d; }
+.callout.amber { border-left-color: #d97706; background: #fffbeb; }
+.callout.amber .t { color: #b45309; }
+
+.formula {
+  border: 1px solid #bfdbfe; border-radius: 8px; background: #fff;
+  padding: 9px; text-align: center; font-size: 11.5pt; font-weight: 800;
+  color: #1e3a8a; margin: 10px 0;
+}
+
+h2.sec {
+  font-size: 12.5pt; font-weight: 900; color: #1e3a8a;
+  margin: 16px 0 8px; letter-spacing: -0.2px;
+}
+
+/* ---------- BANNER DE PARTE ---------- */
+.banner {
+  background: linear-gradient(100deg, #1e3a8a 0%, #2563eb 100%);
+  border-radius: 10px; padding: 12px 20px; color: #fff; margin: 16px 0 10px;
+}
+.banner h3 { font-size: 13pt; font-weight: 900; letter-spacing: 1.2px; margin: 0; }
+.banner p { font-size: 8.5pt; color: #dbeafe; margin: 3px 0 0; }
+
+/* ---------- CARDS DE EXERCÍCIO ---------- */
+.card {
+  border: 1px solid #d8dee9; border-radius: 10px; margin-bottom: 9px;
+  overflow: hidden; break-inside: avoid; page-break-inside: avoid;
+}
+.card .head {
+  background: #f1f5f9; border-bottom: 1px solid #e2e8f0;
+  padding: 7px 12px;
+}
+.card .head .n {
+  display: inline-block; width: 17px; height: 17px; border-radius: 50%;
+  background: #1e3a8a; color: #fff; font-size: 8.5pt; font-weight: 800;
+  text-align: center; line-height: 17px; margin-right: 7px;
+}
+.card .head .ttl { font-weight: 800; font-size: 10pt; color: #1e293b; }
+.card .head .lvl {
+  float: right; font-size: 7pt; font-weight: 800; letter-spacing: 1px;
+  padding: 2px 9px; border-radius: 999px; margin-top: 2px;
+}
+.lvl.b { background: #dcfce7; color: #15803d; }
+.lvl.m { background: #fef9c3; color: #a16207; }
+.lvl.a { background: #fee2e2; color: #b91c1c; }
+.card .body { padding: 10px 13px; }
+.card .body p { margin: 0 0 5px; }
+.card .body ol { margin: 4px 0 4px 18px; padding: 0; }
+.card .body li { margin-bottom: 3px; }
+
+.alt { margin: 4px 0 0 10px; }
+.alt div { margin-bottom: 4px; }
+.alt b { color: #1e3a8a; }
+
+.lin { border-bottom: 1px solid #94a3b8; display: inline-block; min-width: 90px; }
+.resp { color: #94a3b8; font-size: 9pt; margin-top: 6px; }
+.resp .lin { min-width: 300px; }
+
+.box-res {
+  border: 1px dashed #94a3b8; border-radius: 8px;
+  padding: 8px 10px 0; margin-top: 7px;
+}
+.box-res .lb {
+  font-size: 7pt; letter-spacing: 1.5px; color: #94a3b8; font-weight: 700;
+}
+.box-res.h70 { height: 70px; }
+.box-res.h95 { height: 95px; }
+
+.hl {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px;
+  padding: 1px 7px; font-weight: 800; color: #1d4ed8; white-space: nowrap;
+}
+
+/* ---------- SABIA / DUAS COLUNAS ---------- */
+.two { display: flex; gap: 10px; }
+.two > div { flex: 1; }
+.mini {
+  border: 1px solid #ddd6fe; background: #faf5ff; border-radius: 9px;
+  padding: 10px 13px;
+}
+.mini h4 { font-size: 10pt; font-weight: 800; color: #6d28d9; margin: 0 0 4px; }
+.mini p { margin: 0; font-size: 9pt; line-height: 1.45; }
+.mini.blue { border-color: #bfdbfe; background: #eff6ff; }
+.mini.blue h4 { color: #1d4ed8; }
+
+.end {
+  border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 9px;
+  padding: 11px 15px; margin-top: 12px;
+}
+.end h4 { color: #15803d; font-size: 11pt; font-weight: 900; margin: 0 0 3px; }
+.end p { margin: 0; font-size: 9.5pt; }
+
+.avoid { break-inside: avoid; page-break-inside: avoid; }
+.frac-svg { text-align: center; margin: 8px 0; }
+table.cmp { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; }
+table.cmp th {
+  background: #1e3a8a; color: #fff; font-size: 8.5pt; font-weight: 800;
+  padding: 6px 9px; text-align: left;
+}
+table.cmp td { padding: 6px 9px; border-bottom: 1px solid #e2e8f0; }
+table.cmp tr:nth-child(even) td { background: #f8fafc; }
+
+/* ---------- CANCELAMENTO DE FATORES ---------- */
+.cancel {
+  text-align: center; margin: 10px 0 8px; padding: 8px 0;
+  background: #fff; border: 1px solid #fde68a; border-radius: 8px;
+}
+.cancel .fx {
+  display: inline-block; vertical-align: middle; text-align: center;
+  font-size: 9.5pt; font-weight: 800; color: #1e3a8a; line-height: 1.35;
+  margin: 0 4px;
+}
+.cancel .fx .cima { display: block; padding: 0 7px; }
+.cancel .fx .baixo {
+  display: block; border-top: 1.5px solid #1e3a8a; padding: 1px 7px 0;
+}
+.cancel .fx s { color: #dc2626; text-decoration-thickness: 1.6px; }
+.cancel .fx.res { color: #15803d; }
+.cancel .fx.res .baixo { border-top-color: #15803d; }
+.cancel .seta {
+  display: inline-block; vertical-align: middle; margin: 0 7px;
+  font-size: 11pt; font-weight: 800; color: #b45309;
+}
+
+.box-res.h55 { height: 55px; }
+.hero.slim { padding: 12px 20px 13px; }
+.hero.slim h1 { font-size: 18pt; margin: 4px 0 1px; }
+.hero.slim .sub { font-size: 9pt; margin-bottom: 8px; }
+
+/* ---------- MODO COMPACTO (listas) ---------- */
+body.compact { font-size: 9.5pt; }
+body.compact .card { margin-bottom: 7px; }
+body.compact .card .head { padding: 5px 11px; }
+body.compact .card .body { padding: 8px 12px; }
+body.compact .card .body p { margin: 0 0 4px; }
+body.compact .alt div { margin-bottom: 3px; }
+body.compact .box-res { padding: 6px 9px 0; margin-top: 5px; }
+body.compact .box-res.h70 { height: 58px; }
+body.compact .box-res.h55 { height: 46px; }
+body.compact .end { padding: 9px 14px; margin-top: 9px; }
+body.compact .ident { margin-bottom: 9px; }
+body.compact .ident .f { padding: 7px 11px; }
+
+/* ---------- PASSO A PASSO ---------- */
+.passo {
+  border-left: 3px solid #93c5fd; padding: 4px 0 4px 11px;
+  margin-bottom: 7px; font-size: 9.5pt;
+}
+.passo .pt {
+  font-weight: 800; color: #1e3a8a; font-size: 9pt;
+  letter-spacing: .2px; margin-bottom: 2px;
+}
+
+/* ---------- TABUADA DE MÚLTIPLOS ---------- */
+table.tab { border-collapse: separate; border-spacing: 3px; margin: 4px 0 2px; }
+table.tab th {
+  font-size: 8.5pt; font-weight: 800; color: #1e3a8a;
+  text-align: right; padding-right: 6px; white-space: nowrap;
+}
+table.tab td {
+  font-size: 9pt; font-weight: 700; color: #475569;
+  background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 5px;
+  padding: 2px 0; text-align: center; min-width: 26px;
+}
+table.tab td.hit {
+  background: #fed7aa; border-color: #c2410c; color: #9a3412; font-weight: 900;
+}
+.tab-nota { font-size: 8.5pt; color: #64748b; margin-top: 3px; }
+
+table.tab.mini td { font-size: 8pt; min-width: 20px; padding: 1.5px 0; }
+table.tab.mini th { font-size: 8pt; }
+table.tab.mini { border-spacing: 2.5px; }
+
+
+/* --- ajustes para tela (rolagem contínua) --- */
+html { background:#e9edf3; }
+body.compact, body {
+  max-width: 880px; margin: 0 auto; background:#fff;
+  padding: 30px 36px 44px; box-shadow: 0 0 22px rgba(0,0,0,.10);
+}
+.card, .callout, .mini, .two, .end { break-inside: auto; page-break-inside: auto; }
+img, svg { max-width: 100%; }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="eyebrow">Matemática · 6º ano</span>
+  <span class="eyebrow right">3º Trimestre · Aula 01</span>
+  <div style="clear:both"></div>
+  <h1>Frações</h1>
+  <div class="sub">Partes de um todo, divisão justa e o mesmo valor escrito de várias formas</div>
+  <div class="chips">
+    <span class="chip">EMEF Ceará – Canoas/RS</span>
+    <span class="chip">Prof. Mikael</span>
+  </div>
+</div>
+
+<div class="ident">
+  <div class="f nome">Nome: <span class="ul" style="min-width:245px">&nbsp;</span></div>
+  <div class="f turma">Turma: <span class="ul" style="min-width:65px">&nbsp;</span></div>
+  <div class="f data">Data: <span class="ul" style="min-width:22px">&nbsp;</span>/<span class="ul" style="min-width:22px">&nbsp;</span>/<span class="ul" style="min-width:38px">&nbsp;</span></div>
+</div>
+
+<!-- ================= CONCEITO ================= -->
+<div class="callout">
+  <div class="t">Uma fração responde a duas perguntas</div>
+  Ela pode indicar <b>uma parte de um todo</b> que foi dividido em partes iguais —
+  ou o resultado de uma <b>divisão</b> que ainda não foi feita. As duas leituras
+  levam ao mesmo número.
+</div>
+
+<div class="two avoid" style="margin:10px 0;">
+  <div class="mini blue">
+    <h4>1 · Parte de um todo</h4>
+    <p>Uma pizza foi cortada em <b>8 fatias iguais</b> e você comeu <b>3</b>.
+    Você comeu <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">8</span></span> da pizza.</p>
+    <div class="frac-svg"><svg width="68" height="68" viewBox="0 0 68 68"><path d="M 34 34 L 34.00 2.00 A 32 32 0 0 1 56.63 11.37 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 56.63 11.37 A 32 32 0 0 1 66.00 34.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 66.00 34.00 A 32 32 0 0 1 56.63 56.63 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 56.63 56.63 A 32 32 0 0 1 34.00 66.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 34.00 66.00 A 32 32 0 0 1 11.37 56.63 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 11.37 56.63 A 32 32 0 0 1 2.00 34.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 2.00 34.00 A 32 32 0 0 1 11.37 11.37 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 34 34 L 11.37 11.37 A 32 32 0 0 1 34.00 2.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></div>
+  </div>
+  <div class="mini blue">
+    <h4>2 · Resultado de uma divisão</h4>
+    <p>Dividir <b>3 barras de chocolate</b> entre <b>4 amigos</b>: cada um recebe
+    <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> de barra.</p>
+    <div class="frac-svg"><svg width="150" height="30" viewBox="0 0 150 30"><rect x="0.0" y="0" width="37.5" height="30" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="37.5" y="0" width="37.5" height="30" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="75.0" y="0" width="37.5" height="30" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="112.5" y="0" width="37.5" height="30" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></div>
+  </div>
+</div>
+
+<div class="formula">
+  <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:12pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> &nbsp;→&nbsp; <span style="font-size:9.5pt;font-weight:400;color:#1f2937;">
+  <b>3</b> = numerador (quantas partes eu tenho) &nbsp;·&nbsp;
+  <b>4</b> = denominador (em quantas partes dividi)</span>
+</div>
+
+<!-- ================= EQUIVALENTES ================= -->
+<h2 class="sec">Frações equivalentes: o mesmo valor, outra roupa</h2>
+<p style="margin:0 0 8px;">Observe as três barras abaixo. As partes têm tamanhos
+diferentes, mas a <b>quantidade pintada é exatamente a mesma</b>.</p>
+
+<div class="avoid" style="border:1px solid #d8dee9;border-radius:10px;padding:12px;">
+  <table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <td style="width:13%;text-align:right;padding-right:14px;"><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:11pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span></td>
+      <td><svg width="330" height="26" viewBox="0 0 330 26"><rect x="0.0" y="0" width="165.0" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="165.0" y="0" width="165.0" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    </tr>
+    <tr>
+      <td style="text-align:right;padding-right:14px;"><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:11pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span></td>
+      <td><svg width="330" height="26" viewBox="0 0 330 26"><rect x="0.0" y="0" width="82.5" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="82.5" y="0" width="82.5" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="165.0" y="0" width="82.5" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="247.5" y="0" width="82.5" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    </tr>
+    <tr>
+      <td style="text-align:right;padding-right:14px;"><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:11pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">4<span style="display:block;border-top:1.4px solid #1d4ed8;">8</span></span></td>
+      <td><svg width="330" height="26" viewBox="0 0 330 26"><rect x="0.0" y="0" width="41.2" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="41.2" y="0" width="41.2" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="82.5" y="0" width="41.2" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="123.8" y="0" width="41.2" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="165.0" y="0" width="41.2" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="206.2" y="0" width="41.2" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="247.5" y="0" width="41.2" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="288.8" y="0" width="41.2" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    </tr>
+  </table>
+  <div style="text-align:center;font-weight:800;color:#1e3a8a;margin-top:8px;font-size:11pt;">
+    <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">4<span style="display:block;border-top:1.4px solid #1d4ed8;">8</span></span>
+  </div>
+</div>
+
+<div class="callout green" style="margin-top:10px;">
+  <div class="t">Como obter frações equivalentes</div>
+  Multiplique <b>ou</b> divida o numerador e o denominador pelo <b>mesmo número</b>
+  (diferente de zero). O valor da fração não muda.
+</div>
+
+<div class="callout amber avoid">
+  <div class="t">Conexão com a aula anterior: simplificar é fatorar</div>
+  Para simplificar <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">18<span style="display:block;border-top:1.4px solid #1d4ed8;">24</span></span>, decomponha os dois termos <b>sem usar potências</b> —
+  assim fica fácil enxergar quais fatores aparecem em cima <i>e</i> embaixo:
+  <div class="cancel">
+    <span class="fx">
+      <span class="cima">2 × 3 × 3</span>
+      <span class="baixo">2 × 2 × 2 × 3</span>
+    </span>
+    <span class="seta">→</span>
+    <span class="fx">
+      <span class="cima"><s>2</s> × <s>3</s> × 3</span>
+      <span class="baixo"><s>2</s> × 2 × 2 × <s>3</s></span>
+    </span>
+    <span class="seta">→</span>
+    <span class="fx res">
+      <span class="cima">3</span>
+      <span class="baixo">2 × 2</span>
+    </span>
+    <span class="seta">=</span>
+    <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:12pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span>
+  </div>
+  Cada par de fatores iguais — um em cima, um embaixo — <b>vale 1</b> e pode ser cortado.
+  Quando não sobrar nenhum par, você chegou à <b>fração irredutível</b>.
+</div>
+
+<!-- ================= COMPARAÇÃO ================= -->
+<h2 class="sec">Comparando frações</h2>
+<table class="cmp avoid">
+  <tr><th style="width:31%">Situação</th><th style="width:36%">O que fazer</th><th>Exemplo</th></tr>
+  <tr>
+    <td><b>Denominadores iguais</b></td>
+    <td>Maior numerador, maior fração.</td>
+    <td><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">5<span style="display:block;border-top:1.4px solid #1d4ed8;">7</span></span> &gt; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">7</span></span></td>
+  </tr>
+  <tr>
+    <td><b>Numeradores iguais</b></td>
+    <td>Menor denominador, maior fração — as partes são maiores.</td>
+    <td><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> &gt; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">8</span></span></td>
+  </tr>
+  <tr>
+    <td><b>Tudo diferente</b></td>
+    <td>Reduza ao mesmo denominador usando o <b>MMC</b>.</td>
+    <td><span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> e <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> → <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">10<span style="display:block;border-top:1.4px solid #1d4ed8;">15</span></span> &gt; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">9<span style="display:block;border-top:1.4px solid #1d4ed8;">15</span></span></td>
+  </tr>
+</table>
+
+<!-- ================= PARTE 1 ================= -->
+<div class="banner">
+  <h3>PARTE 1 — RECONHECER E ESCREVER</h3>
+  <p>Comece observando as figuras antes de escrever a fração.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">1</span><span class="ttl">Que fração está pintada?</span>
+    <span class="lvl b">BÁSICO</span></div>
+  <div class="body">
+<p>Escreva a fração que representa a parte pintada de cada figura:</p>
+<table style="width:100%;margin-top:6px;">
+  <tr style="text-align:center;">
+    <td><svg width="110" height="26" viewBox="0 0 110 26"><rect x="0.0" y="0" width="27.5" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="27.5" y="0" width="27.5" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="55.0" y="0" width="27.5" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="82.5" y="0" width="27.5" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    <td><svg width="56" height="56" viewBox="0 0 56 56"><path d="M 28 28 L 28.00 2.00 A 26 26 0 0 1 50.52 15.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 50.52 15.00 A 26 26 0 0 1 50.52 41.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 50.52 41.00 A 26 26 0 0 1 28.00 54.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 28.00 54.00 A 26 26 0 0 1 5.48 41.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 5.48 41.00 A 26 26 0 0 1 5.48 15.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 5.48 15.00 A 26 26 0 0 1 28.00 2.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    <td><svg width="110" height="26" viewBox="0 0 110 26"><rect x="0.0" y="0" width="22.0" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="22.0" y="0" width="22.0" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><rect x="44.0" y="0" width="22.0" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="66.0" y="0" width="22.0" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/><rect x="88.0" y="0" width="22.0" height="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+    <td><svg width="56" height="56" viewBox="0 0 56 56"><path d="M 28 28 L 28.00 2.00 A 26 26 0 0 1 54.00 28.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 54.00 28.00 A 26 26 0 0 1 28.00 54.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 28.00 54.00 A 26 26 0 0 1 2.00 28.00 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><path d="M 28 28 L 2.00 28.00 A 26 26 0 0 1 28.00 2.00 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.2"/></svg></td>
+  </tr>
+  <tr style="text-align:center;font-weight:700;color:#1e3a8a;font-size:9pt;">
+    <td>a) <span class="lin" style="min-width:45px"></span></td>
+    <td>b) <span class="lin" style="min-width:45px"></span></td>
+    <td>c) <span class="lin" style="min-width:45px"></span></td>
+    <td>d) <span class="lin" style="min-width:45px"></span></td>
+  </tr>
+</table></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">2</span><span class="ttl">Fração como divisão</span>
+    <span class="lvl b">BÁSICO</span></div>
+  <div class="body">
+<p>Escreva cada situação na forma de fração e diga quanto cada pessoa recebe:</p>
+<div class="alt">
+  <div><b>a)</b> 5 pizzas divididas entre 8 pessoas → <span class="lin" style="min-width:70px"></span></div>
+  <div><b>b)</b> 2 litros de suco divididos entre 5 copos → <span class="lin" style="min-width:70px"></span></div>
+  <div><b>c)</b> 7 metros de fita divididos entre 4 alunos → <span class="lin" style="min-width:70px"></span></div>
+</div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">3</span><span class="ttl">Fração de uma quantidade</span>
+    <span class="lvl b">BÁSICO</span></div>
+  <div class="body">
+<p>Calcule. <span style="color:#64748b;">(Dica: divida pelo denominador, multiplique pelo numerador.)</span></p>
+<div class="alt">
+  <div><b>a)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> de 40 = <span class="lin" style="min-width:55px"></span></div>
+  <div><b>b)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> de 27 = <span class="lin" style="min-width:55px"></span></div>
+  <div><b>c)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> de 100 = <span class="lin" style="min-width:55px"></span></div>
+</div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">4</span><span class="ttl">Complete as equivalentes</span>
+    <span class="lvl b">BÁSICO</span></div>
+  <div class="body">
+<p>Descubra o número que falta em cada igualdade:</p>
+<div class="alt">
+  <div><b>a)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">?<span style="display:block;border-top:1.4px solid #1d4ed8;">12</span></span> &nbsp;&nbsp;→&nbsp; numerador = <span class="lin" style="min-width:45px"></span></div>
+  <div><b>b)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">12<span style="display:block;border-top:1.4px solid #1d4ed8;">?</span></span> &nbsp;&nbsp;→&nbsp; denominador = <span class="lin" style="min-width:45px"></span></div>
+  <div><b>c)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">20<span style="display:block;border-top:1.4px solid #1d4ed8;">30</span></span> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">?</span></span> &nbsp;&nbsp;→&nbsp; denominador = <span class="lin" style="min-width:45px"></span></div>
+</div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">5</span><span class="ttl">Simplificando com fatoração</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body">
+<p>Simplifique até a <b>fração irredutível</b>. Mostre a decomposição em fatores primos.</p>
+<div class="alt">
+  <div><b>a)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">12<span style="display:block;border-top:1.4px solid #1d4ed8;">18</span></span> &nbsp;&nbsp;&nbsp;&nbsp; <b>b)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">36<span style="display:block;border-top:1.4px solid #1d4ed8;">48</span></span> &nbsp;&nbsp;&nbsp;&nbsp;
+       <b>c)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">45<span style="display:block;border-top:1.4px solid #1d4ed8;">75</span></span> &nbsp;&nbsp;&nbsp;&nbsp; <b>d)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">84<span style="display:block;border-top:1.4px solid #1d4ed8;">126</span></span></div>
+</div>
+<div class="box-res h70"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">6</span><span class="ttl">Qual é maior?</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body">
+<p>Compare usando &gt;, &lt; ou =. Justifique a estratégia que usou em cada caso.</p>
+<div class="alt">
+  <div><b>a)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">5<span style="display:block;border-top:1.4px solid #1d4ed8;">9</span></span> <span class="lin" style="min-width:32px"></span> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">7<span style="display:block;border-top:1.4px solid #1d4ed8;">9</span></span></div>
+  <div><b>b)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">4<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> <span class="lin" style="min-width:32px"></span> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">4<span style="display:block;border-top:1.4px solid #1d4ed8;">9</span></span></div>
+  <div><b>c)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> <span class="lin" style="min-width:32px"></span> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">5<span style="display:block;border-top:1.4px solid #1d4ed8;">6</span></span></div>
+  <div><b>d)</b> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">6<span style="display:block;border-top:1.4px solid #1d4ed8;">8</span></span> <span class="lin" style="min-width:32px"></span> <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">9<span style="display:block;border-top:1.4px solid #1d4ed8;">12</span></span></div>
+</div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">7</span><span class="ttl">Coloque em ordem</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body">
+<p>Escreva as frações abaixo em <b>ordem crescente</b>. Reduza ao mesmo denominador antes de comparar.</p>
+<p style="text-align:center;font-size:12pt;margin:8px 0;">
+  <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> &nbsp;&nbsp; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span> &nbsp;&nbsp; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">5<span style="display:block;border-top:1.4px solid #1d4ed8;">6</span></span> &nbsp;&nbsp; <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span>
+</p>
+<div class="box-res h70"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">8</span><span class="ttl">Onde está o erro?</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body">
+<p>Lívia afirmou que <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> é maior que <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span>, "porque 5 é maior que 3".
+Ela está certa? <b>Explique com suas palavras</b> e, se quiser, desenhe as duas barras para provar.</p>
+<div class="box-res h70"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">9</span><span class="ttl">Reta numérica</span>
+    <span class="lvl a">AVANÇADO</span></div>
+  <div class="body">
+<p>Marque na reta abaixo, com uma letra, a posição aproximada de cada fração:</p>
+<p style="margin:2px 0 6px;"><b>A</b> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> &nbsp;&nbsp;
+   <b>B</b> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span> &nbsp;&nbsp; <b>C</b> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> &nbsp;&nbsp; <b>D</b> = <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">5<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span></p>
+<div style="text-align:center;margin-top:6px;">
+<svg width="440" height="50" viewBox="0 0 440 50">
+  <line x1="30" y1="32" x2="410" y2="32" stroke="#1e3a8a" stroke-width="1.6"/>
+  <line x1="77.5" y1="24" x2="77.5" y2="40" stroke="#94a3b8" stroke-width="1"/><line x1="125.0" y1="24" x2="125.0" y2="40" stroke="#94a3b8" stroke-width="1"/><line x1="172.5" y1="24" x2="172.5" y2="40" stroke="#94a3b8" stroke-width="1"/><line x1="267.5" y1="24" x2="267.5" y2="40" stroke="#94a3b8" stroke-width="1"/><line x1="315.0" y1="24" x2="315.0" y2="40" stroke="#94a3b8" stroke-width="1"/><line x1="362.5" y1="24" x2="362.5" y2="40" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="30" y1="20" x2="30" y2="44" stroke="#1e3a8a" stroke-width="1.8"/><text x="30" y="14" font-size="10.5" font-family="Lato" font-weight="700" fill="#1e3a8a" text-anchor="middle">0</text><line x1="220" y1="20" x2="220" y2="44" stroke="#1e3a8a" stroke-width="1.8"/><text x="220" y="14" font-size="10.5" font-family="Lato" font-weight="700" fill="#1e3a8a" text-anchor="middle">1</text><line x1="410" y1="20" x2="410" y2="44" stroke="#1e3a8a" stroke-width="1.8"/><text x="410" y="14" font-size="10.5" font-family="Lato" font-weight="700" fill="#1e3a8a" text-anchor="middle">2</text>
+</svg>
+<div style="font-size:8pt;color:#94a3b8;margin-top:-2px;">cada marca menor vale um quarto</div>
+</div></div>
+</div>
+
+<!-- ================= SITUAÇÕES-PROBLEMA ================= -->
+<div class="banner">
+  <h3>SITUAÇÕES-PROBLEMA</h3>
+  <p>Frações em ação: divisão de lucro, produção artesanal e planejamento de caixa.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">10</span><span class="ttl">Situação-problema: os três sócios</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body"><p>Ana, Bruno e Célia abriram juntos uma loja de canecas personalizadas. Combinaram que o lucro do mês seria dividido assim: Ana fica com <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span> porque investiu mais dinheiro, Bruno com <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> e Célia com o restante. No primeiro mês, a loja teve um lucro de <b>R$ 1.800,00</b>.</p><div class="alt"><div><b>a)</b> Que fração do lucro cabe a Célia?</div><div><b>b)</b> Quanto cada sócio recebeu em reais?</div><div><b>c)</b> Some os três valores. O resultado bate com o lucro total? O que isso confirma?</div></div><div class="box-res h95"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">11</span><span class="ttl">Situação-problema: a costureira</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body"><p>Dona Marta produz ecobags para vender na feira. Cada ecobag consome <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> de metro de tecido. Ela comprou uma peça de <b>12 metros</b>. O tecido custou R$ 216,00 e cada ecobag é vendida por R$ 35,00.</p><div class="alt"><div><b>a)</b> Quantas ecobags ela consegue produzir com os 12 metros?</div><div><b>b)</b> Qual é o custo do tecido de uma única ecobag?</div><div><b>c)</b> Se vender todas, qual será o lucro? (Considere apenas o custo do tecido.)</div></div><div class="box-res h95"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="n">12</span><span class="ttl">Situação-problema: o caixa da turma</span>
+    <span class="lvl m">MÉDIO</span></div>
+  <div class="body"><p>A turma do 6º ano arrecadou <b>R$ 480,00</b> com a venda de doces. Decidiram usar <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">2<span style="display:block;border-top:1.4px solid #1d4ed8;">5</span></span> do valor para a festa de encerramento, <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> para comprar material novo e guardar o restante para o próximo projeto.</p><div class="alt"><div><b>a)</b> Quanto será gasto na festa?</div><div><b>b)</b> Quanto será gasto com material?</div><div><b>c)</b> Que fração do total sobrará guardada? E quanto isso representa em reais?</div></div><div class="box-res h95"><div class="lb">RESOLUÇÃO</div></div></div>
+</div>
+
+<!-- ================= SAIBA MAIS ================= -->
+<h2 class="sec">Você sabia?</h2>
+<div class="two avoid">
+  <div class="mini">
+    <h4>Os egípcios só usavam frações de numerador 1</h4>
+    <p>Há mais de 3.500 anos, os escribas do Egito escreviam qualquer fração como uma
+    soma de frações unitárias. Para eles, <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">3<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span> virava <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">2</span></span> + <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">4</span></span>.
+    Era um jeito engenhoso — e trabalhoso — de repartir pães e grãos entre os trabalhadores.</p>
+  </div>
+  <div class="mini">
+    <h4>Por que receitas usam ½ e ¼, e não 0,5 e 0,25?</h4>
+    <p>Porque os utensílios de cozinha são feitos para <b>partir</b>, não para medir com
+    precisão decimal. É fácil dividir uma xícara ao meio ou em quatro. Já medir
+    "0,333 xícara" seria impossível na prática — e a fração <span style="display:inline-block;text-align:center;vertical-align:middle;font-size:9pt;line-height:1.05;font-weight:800;color:#1d4ed8;margin:0 2px;">1<span style="display:block;border-top:1.4px solid #1d4ed8;">3</span></span> resolve na hora.</p>
+  </div>
+</div>
+
+<div class="end">
+  <h4>Muito bem!</h4>
+  <p>Fração não é um número "quebrado" — é um número inteiro de partes.
+  Sempre que precisar dividir algo de forma justa, elas estarão ali.</p>
+</div>
+
+<div style="text-align:center;color:#8a94a6;font-size:8pt;margin-top:22px;">EMEF Ceará – Rede Municipal de Canoas · Matemática 6º ano · 2026</div>
+</body></html>

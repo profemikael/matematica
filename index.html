@@ -1452,6 +1452,10 @@
       titulo: "Jogo da Memória",
       descricao: "Encontre os pares de cartas para vencer! Jogo online de memória para 2 alunos, em tempo real. Precisa de senha de turma (peça ao professor).",
       link: "materiais/temporarios/jogo-da-memoria/index.html", data: "06/10/2026" },
+    { id: 199, grade: "temporarios", trimestre: 3, tipo: "jogo", icone: "fa-store", selo: "Jogo Online · turma toda",
+      titulo: "Jogo do Mercado",
+      descricao: "A turma vira uma feira: vendedores anunciam, compradores fazem propostas e cada notícia mexe no dinheiro ou na produção. Veja o preço subir e cair! Precisa de senha de turma e do código da sala (peça ao professor).",
+      link: "materiais/temporarios/jogo-do-mercado/index.html", linkProfessor: "materiais/temporarios/jogo-do-mercado/controle.html", data: "22/12/2026" },
     { id: 154, grade: "adaptados", trimestre: 3, tipo: "html-mat",
       titulo: "00 – Piloto – Reta Numérica e Mercadinho",
       link: "materiais/adaptacao/adaptado_00_piloto_reta_numerica_mercadinho.html", data: "20/10/2026" },
@@ -1757,16 +1761,18 @@
           if (m.tipo === 'jogo') {
             html += `<div class="material-card jogo-card">
               <div class="material-card-top">
-                <div class="material-icon jogo"><i class="fa-solid fa-ship"></i></div>
+                <div class="material-icon jogo"><i class="fa-solid ${m.icone||'fa-ship'}"></i></div>
                 <div class="material-meta">
                   <h4>${m.titulo}</h4>
-                  <span><span class="jogo-badge"><i class="fa-solid fa-gamepad"></i> Jogo Online · 2 jogadores</span></span>
+                  <span><span class="jogo-badge"><i class="fa-solid fa-gamepad"></i> ${m.selo||'Jogo Online · 2 jogadores'}</span></span>
                 </div>
               </div>
               ${m.descricao?`<p class="material-desc">${m.descricao}</p>`:''}
               <a class="btn-jogar" href="${m.link}" target="_blank" rel="noopener">
                 <i class="fa-solid fa-play"></i> Jogar
-              </a></div>`;
+              </a>${m.linkProfessor?`<a class="btn-jogar" style="margin-top:.5rem;background:#fff;color:var(--blue);border:2px solid currentColor;" href="${m.linkProfessor}" target="_blank" rel="noopener">
+                <i class="fa-solid fa-chalkboard-user"></i> Painel do professor
+              </a>`:''}</div>`;
             return;
           }
           const [icon, cls] = categoriaIcone(m, grade).split(' ');

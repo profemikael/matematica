@@ -352,10 +352,11 @@
         const lista = el('ol', 'propostas');
         props.forEach(function (p) {
           const extra = p.valor - a.preco;
-          const pi = el('li', 'proposta' + (extra > 0 ? ' com-extra' : ''));
+          const pi = el('li', 'proposta' + (extra > 0 ? ' com-extra' : extra < 0 ? ' com-menos' : ''));
           pi.appendChild(el('span', 'quem', nome(p.id)));
           pi.appendChild(el('span', 'valor num', esc(p.valor)));
           if (extra > 0) pi.appendChild(el('span', 'extra-tag', '+' + esc(extra)));
+          if (extra < 0) pi.appendChild(el('span', 'menos-tag', esc(extra)));   // contraoferta: "−R$ 1,00"
           const b = el('button', 'botao mini principal', 'Aceitar');
           b.type = 'button';
           b.dataset.aceitar = p.id;
@@ -407,11 +408,12 @@
     li.innerHTML = '<p class="vendedor"></p><p class="pacote"></p><p class="preco num"></p><p class="maior"></p><p class="minha"></p>' +
       '<div class="extra"><span>A mais:</span><input placeholder="0,00" aria-label="Valor a mais"></div>' +
       '<div class="acoes"><button type="button" class="botao principal" data-quero>Quero!</button><button type="button" class="botao mini" data-retirar>Retirar</button></div>';
-    Comum.campoDinheiro(li.querySelector('.extra input'), 50, 0);
+    // O − desce abaixo de zero (contraoferta) até a oferta total chegar a R$ 0,01.
+    Comum.campoDinheiro(li.querySelector('.extra input'), 50, function () { const a = estado.anuncios[k]; return a ? 1 - a.preco : 0; });
     li.querySelector('[data-quero]').addEventListener('click', function () {
       const a = estado.anuncios[k];
       if (!a) return;
-      const extra = Dinheiro.ler(li.querySelector('.extra input').value) || 0;
+      const extra = Dinheiro.lerComSinal(li.querySelector('.extra input').value) || 0;
       pedir('propor', { anuncio: k, valor: a.preco + extra, precoVisto: a.preco }, this, 'comprador-erro');
     });
     li.querySelector('[data-retirar]').addEventListener('click', function () { pedir('retirar', { anuncio: k }, this, 'comprador-erro'); });

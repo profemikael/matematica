@@ -86,8 +86,10 @@
     input.parentNode.insertBefore(caixa, input);
     caixa.appendChild(menos); caixa.appendChild(input); caixa.appendChild(mais);
     input.inputMode = 'decimal';
-    function valor() { return raiz.Dinheiro.ler(input.value); }
-    function por(c) { input.value = raiz.Dinheiro.escrever(Math.max(minimo, c)).replace('R$ ', ''); input.dispatchEvent(new Event('input', { bubbles: true })); }
+    // minimo pode ser uma função (o limite muda com o preço do anúncio); abaixo de zero aceita "−1,00".
+    function min() { return typeof minimo === 'function' ? minimo() : minimo; }
+    function valor() { return min() < 0 ? raiz.Dinheiro.lerComSinal(input.value) : raiz.Dinheiro.ler(input.value); }
+    function por(c) { input.value = raiz.Dinheiro.escrever(Math.max(min(), c)).replace('R$ ', ''); input.dispatchEvent(new Event('input', { bubbles: true })); }
     menos.addEventListener('click', function () { por((valor() || 0) - passo); });
     mais.addEventListener('click', function () { por((valor() || 0) + passo); });
     return { valor: valor, por: por };

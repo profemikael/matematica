@@ -121,7 +121,7 @@
       if (!a) return 'Esse anúncio já foi encerrado.';
       if (!ctx.conectados.has(a.vendedor)) return 'Esse vendedor saiu. Espere ele voltar.';
       if (p.precoVisto !== a.preco) return 'O preço mudou. Confira e tente de novo.';
-      if (!inteiro(p.valor, 1) || p.valor < a.preco) return 'A proposta precisa ser pelo menos o preço do anúncio.';
+      if (!inteiro(p.valor, 1)) return 'A oferta precisa ser de pelo menos R$ 0,01.';   // abaixo do preço vale: é contraoferta
       if (p.valor > c.dinheiro) return 'Você não tem todo esse dinheiro.';
       const minha = a.propostas[p.aluno];
       if (minha && p.valor <= minha.valor) return 'Sua proposta já é essa. Para mudar, ofereça mais.';

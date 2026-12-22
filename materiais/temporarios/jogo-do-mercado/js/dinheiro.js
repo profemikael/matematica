@@ -12,6 +12,15 @@
     return null;
   }
 
+  // Como ler(), mas aceita "-" ou "−" na frente (contraoferta no campo "A mais"). "-1,00" → -100.
+  function lerComSinal(texto) {
+    const t = String(texto === null || texto === undefined ? '' : texto).trim();
+    const m = /^[-−]\s*(.*)$/.exec(t);
+    if (!m) return ler(t);
+    const v = ler(m[1]);
+    return v === null ? null : -v;
+  }
+
   // Centavos → "R$ 12,50" (arredonda para o centavo). null → "—".
   function escrever(c) {
     if (c === null || c === undefined || !isFinite(c)) return '—';
@@ -20,7 +29,7 @@
     return (c < 0 ? '−' : '') + 'R$ ' + inteiro + ',' + ('0' + (a % 100)).slice(-2);
   }
 
-  const Dinheiro = { ler, escrever };
+  const Dinheiro = { ler, lerComSinal, escrever };
   raiz.Dinheiro = Dinheiro;
   if (typeof module !== 'undefined' && module.exports) module.exports = Dinheiro;
 })(typeof window !== 'undefined' ? window : globalThis);

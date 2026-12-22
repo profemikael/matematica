@@ -5,7 +5,7 @@
   --compra: #2456a6; --compra-clara: #dde7f7;
   --papelao: #d9b77e; --papelao-esc: #8a6a35; --barbante: #6b4f2a;
   --tinta: #1b2a24; --cinza: #5e6b65; --linha: #c9d4ce; --fundo: #eef3f0; --branco: #fff;
-  --alerta: #c2372b; --alerta-claro: #fbe3e0; --extra: #15803d; --amarelo: #f2b705;
+  --alerta: #c2372b; --alerta-claro: #fbe3e0; --extra: #15803d; --menos: #c2410c; --amarelo: #f2b705;
   --giz: #f3f1e7; --giz-amarelo: #f6d55c; --quadro: #23332c;
   --titulo: 'Fredoka', 'Atkinson Hyperlegible', Arial, sans-serif;
   --texto: 'Atkinson Hyperlegible', Arial, sans-serif;
@@ -171,8 +171,9 @@ textarea { resize: vertical; }
 .exportar { border-top: 2px dashed var(--papelao-esc); padding-top: 10px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
 .meus-anuncios { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .propostas { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
-.proposta { display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .7); border-radius: 10px; padding: 4px 6px; }
-.proposta .quem { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.proposta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; background: rgba(255, 255, 255, .7); border-radius: 10px; padding: 4px 6px; }
+.proposta .quem { flex: 1 1 100%; font-weight: 700; overflow-wrap: anywhere; }
+.proposta [data-aceitar] { margin-left: auto; }
 .proposta .valor { font-size: 18px; font-weight: 700; }
 .proposta.com-extra { background: #dcfce7; outline: 2px solid var(--extra); }
 .extra-tag { background: var(--extra); color: #fff; font-weight: 700; border-radius: 999px; padding: 0 8px; font-size: 13px; }
@@ -243,3 +244,5 @@ textarea { resize: vertical; }
 #tela-fechamento .grafico svg { max-height: 300px; }
 #fechamento-geral { font-size: 22px; gap: 4px 40px; }
 #fechamento-geral li { padding-bottom: 3px; }
+.proposta.com-menos { background: #ffedd5; outline: 2px solid var(--menos); }
+.menos-tag { background: var(--menos); color: #fff; font-weight: 700; border-radius: 999px; padding: 0 8px; font-size: 13px; }

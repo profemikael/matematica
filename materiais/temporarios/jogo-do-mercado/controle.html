@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo do Mercado — painel do professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=2026-12-21-mercado">
+</head>
+<body class="pagina-controle">
+<header class="toldo"><h1>Jogo do Mercado</h1><p>Painel do professor</p></header>
+
+<main>
+  <section id="tela-abrindo" class="tela"><p class="mensagem" id="abrindo-texto">Abrindo…</p></section>
+
+  <section id="tela-criar" class="tela" hidden>
+    <div class="cartao estreito">
+      <div id="caixa-continuar" hidden>
+        <button type="button" class="botao principal largo" id="btn-continuar-sala"></button>
+        <p class="nota">Ou crie uma partida nova:</p>
+      </div>
+      <form id="form-criar" autocomplete="off">
+        <h2>Nova partida</h2>
+        <label for="criar-produto">O que se vende</label>
+        <select id="criar-produto"></select>
+        <div class="duas">
+          <label>Dinheiro de cada comprador <input id="criar-dinheiro" value="100,00"></label>
+          <label>Produto de cada vendedor <input id="criar-estoque" value="20"></label>
+        </div>
+        <label>Minutos por rodada <input id="criar-minutos" value="5"></label>
+        <label class="marcar"><input type="checkbox" id="criar-dolar"> Permitir exportação em dólar (8º e 9º ano)</label>
+        <p class="erro" id="criar-erro"></p>
+        <button class="botao principal largo" id="btn-criar">Criar partida</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="painel" class="tela" hidden>
+    <div class="faixa-sala">
+      <p>Sala <strong id="sala-codigo"></strong> <span id="sala-produto"></span></p>
+      <p class="lembrete">Use a tela em modo estender. Se ela estiver espelhada, a turma verá este painel.</p>
+      <button type="button" class="botao" id="btn-projetor">Abrir projetor</button>
+    </div>
+    <p id="alerta" class="alerta" hidden></p>
+
+    <div class="colunas">
+      <section class="bloco" aria-labelledby="agora-titulo">
+        <h2 id="agora-titulo">Esperando a turma</h2>
+        <p class="relogio" id="agora-relogio"></p>
+        <div class="linha-botoes" id="botoes-rodada">
+          <button type="button" class="botao" id="btn-pausar">Pausar</button>
+          <button type="button" class="botao" id="btn-continuar">Continuar</button>
+          <button type="button" class="botao" id="btn-mais">+1 min</button>
+          <button type="button" class="botao perigo" id="btn-encerrar">Encerrar rodada</button>
+        </div>
+        <div class="linha-botoes" id="botoes-fim">
+          <button type="button" class="botao" id="btn-ranking">Ranking da rodada</button>
+          <button type="button" class="botao" id="btn-geral">Ranking geral</button>
+          <button type="button" class="botao" id="btn-explicacao">Mostrar explicação</button>
+          <button type="button" class="botao" id="btn-fechamento">Fechamento</button>
+        </div>
+        <dl class="numeros">
+          <div><dt>Vendas</dt><dd id="agora-vendas">0</dd></div>
+          <div><dt>Preço médio</dt><dd id="agora-preco">—</dd></div>
+          <div><dt>Produto com os vendedores</dt><dd id="agora-restante">—</dd></div>
+          <div><dt>Suspeitas</dt><dd id="agora-suspeitas">0</dd></div>
+        </dl>
+        <h3>Vendas</h3>
+        <ol id="vendas" class="vendas"></ol>
+      </section>
+
+      <section class="bloco" aria-labelledby="proxima-titulo">
+        <h2 id="proxima-titulo">Próxima rodada</h2>
+        <div id="proxima"></div>
+        <p class="grupos" id="proxima-grupos"></p>
+        <p class="esperado">Preço esperado: <strong id="proxima-esperado">—</strong></p>
+        <p class="aviso" id="proxima-aviso" hidden></p>
+        <p class="erro" id="iniciar-erro"></p>
+        <button type="button" class="botao principal largo" id="btn-iniciar">Iniciar rodada</button>
+        <h3>Roteiro</h3>
+        <ol id="roteiro" class="roteiro"></ol>
+        <div class="linha-botoes">
+          <button type="button" class="botao" id="btn-nova-rodada">+ Nova rodada</button>
+          <button type="button" class="botao" id="btn-salvar-roteiro">Salvar roteiro</button>
+          <select id="roteiros-salvos" aria-label="Abrir roteiro salvo"></select>
+        </div>
+      </section>
+
+      <section class="bloco" aria-labelledby="turma-titulo">
+        <h2 id="turma-titulo">Turma</h2>
+        <p class="aviso" id="turma-aviso" hidden></p>
+        <div class="linha-botoes">
+          <button type="button" class="botao" id="btn-sortear">Sortear metade e metade</button>
+          <button type="button" class="botao" id="btn-inverter">Inverter</button>
+        </div>
+        <ul id="turma" class="turma"></ul>
+        <p class="nota">Mudanças nos grupos valem a partir da próxima rodada.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase-config.js?v=2026-12-21-mercado"></script>
+<script src="js/dinheiro.js?v=2026-12-21-mercado"></script>
+<script src="js/pontos.js?v=2026-12-21-mercado"></script>
+<script src="js/regras.js?v=2026-12-21-mercado"></script>
+<script src="js/noticias.js?v=2026-12-21-mercado"></script>
+<script src="js/rede.js?v=2026-12-21-mercado"></script>
+<script src="js/banco.js?v=2026-12-21-mercado"></script>
+<script src="js/comum.js?v=2026-12-21-mercado"></script>
+<script src="js/controle.js?v=2026-12-21-mercado"></script>
+</body>
+</html>

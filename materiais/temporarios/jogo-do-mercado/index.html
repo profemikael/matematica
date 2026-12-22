@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo do Mercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=2026-12-21-mercado">
+</head>
+<body class="pagina-aluno">
+<header class="toldo"><h1>Jogo do Mercado</h1><button type="button" class="botao-som" id="btn-som" aria-label="Som ligado">🔊</button></header>
+
+<main>
+  <section id="tela-abrindo" class="tela"><p class="mensagem" id="abrindo-texto">Abrindo…</p></section>
+
+  <section id="tela-entrar" class="tela" hidden>
+    <div class="cartao estreito">
+      <div id="caixa-voltar" hidden><button type="button" class="botao principal largo" id="btn-voltar"></button></div>
+      <form id="form-entrar" autocomplete="off">
+        <div id="caixa-nomes" hidden>
+          <p class="nota">Clique no seu nome:</p>
+          <div id="lista-nomes" class="lista-nomes"></div>
+        </div>
+        <label>Seu nome <input id="nome" maxlength="40" required></label>
+        <label>Código da sala <input id="codigo" inputmode="numeric" maxlength="4" placeholder="4 números" required></label>
+        <p class="erro" id="entrar-erro"></p>
+        <button class="botao principal largo" id="btn-entrar">Entrar no mercado</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="tela-jogo" class="tela" hidden>
+    <p id="faixa-professor" class="faixa-professor" hidden>Aguardando o professor…</p>
+    <div class="barra" id="barra">
+      <span class="papel" id="barra-papel"></span>
+      <span class="quem" id="barra-nome"></span>
+      <span class="carteira"><span class="rotulo">Dinheiro</span> <strong class="num" id="eu-dinheiro">—</strong></span>
+      <span class="carteira"><span class="rotulo" id="eu-produto-rotulo">Produto</span> <strong class="num" id="eu-produto">—</strong></span>
+      <span class="relogio" id="relogio"></span>
+    </div>
+
+    <div id="tela-espera" class="painel-aluno centro">
+      <p class="grande" id="estado-espera">Você entrou! Espere o professor começar a rodada.</p>
+    </div>
+
+    <div id="tela-noticia" class="painel-aluno noticia" hidden>
+      <p class="noticia-icone" id="noticia-icone"></p>
+      <h2 id="noticia-titulo"></h2>
+      <p id="noticia-texto"></p>
+      <ul id="noticia-mudou" class="mudou"></ul>
+      <p class="seu-lado" id="noticia-lado"></p>
+      <p class="contagem" id="noticia-contagem"></p>
+    </div>
+
+    <div id="tela-vendedor" class="painel-aluno" hidden>
+      <div class="vendedor-colunas">
+        <form id="form-anuncio" class="banca">
+          <h2>Montar anúncio</h2>
+          <label>Quantidade <input id="anuncio-qtd" value="1"></label>
+          <label>Preço do pacote (R$) <input id="anuncio-preco" value="5,00"></label>
+          <p class="cada" id="anuncio-cada"></p>
+          <button class="botao principal largo" id="btn-anunciar">Colocar à venda</button>
+          <p class="erro" id="vendedor-erro"></p>
+          <div id="caixa-exportar" class="exportar" hidden>
+            <h3>Vender para fora</h3>
+            <p id="export-conta" class="num"></p>
+            <label>Quantidade <input id="export-qtd" value="1"></label>
+            <button type="button" class="botao largo" id="btn-exportar">Exportar</button>
+          </div>
+        </form>
+        <div>
+          <h2>Seus anúncios</h2>
+          <ul id="meus-anuncios" class="meus-anuncios"></ul>
+          <ul id="vendidos" class="vendidos"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="tela-comprador" class="painel-aluno" hidden>
+      <p class="nota" id="comprador-dica">Clique em <strong>Quero!</strong> para pagar o preço do anúncio. Quer garantir? Ofereça um valor a mais.</p>
+      <p class="aviso" id="comprador-exporta" hidden></p>
+      <p class="erro" id="comprador-erro"></p>
+      <ul id="anuncios" class="anuncios"></ul>
+    </div>
+
+    <div id="tela-assistindo" class="painel-aluno centro" hidden>
+      <p class="grande">Você está assistindo esta rodada.</p>
+      <p class="nota">Na próxima, o professor coloca você num grupo.</p>
+    </div>
+
+    <div id="tela-fim" class="painel-aluno centro" hidden>
+      <h2 id="fim-titulo"></h2>
+      <p class="grande" id="fim-lugar"></p>
+      <p id="fim-total"></p>
+      <p class="geral" id="fim-geral"></p>
+      <div id="fim-explicacao" class="explicacao" hidden></div>
+    </div>
+  </section>
+  <p id="aviso" class="aviso-flutuante" role="status" aria-live="polite" hidden></p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase-config.js?v=2026-12-21-mercado"></script>
+<script src="js/dinheiro.js?v=2026-12-21-mercado"></script>
+<script src="js/pontos.js?v=2026-12-21-mercado"></script>
+<script src="js/regras.js?v=2026-12-21-mercado"></script>
+<script src="js/noticias.js?v=2026-12-21-mercado"></script>
+<script src="js/nomes.js?v=2026-12-21-mercado"></script>
+<script src="js/sons.js?v=2026-12-21-mercado"></script>
+<script src="js/rede.js?v=2026-12-21-mercado"></script>
+<script src="js/comum.js?v=2026-12-21-mercado"></script>
+<script src="js/aluno.js?v=2026-12-21-mercado"></script>
+</body>
+</html>

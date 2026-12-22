@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo do Mercado — projetor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=2026-12-21-mercado">
+</head>
+<body class="pagina-projetor">
+<main class="quadro">
+  <section id="tela-abrindo"><p class="giz-grande" id="abrindo-texto">Abrindo…</p></section>
+
+  <section id="tela-espera" hidden>
+    <p class="giz-rotulo">Código da sala</p>
+    <p class="codigo-sala" id="espera-codigo"></p>
+    <p class="giz-texto" id="espera-produto"></p>
+    <ul class="nomes-giz" id="espera-nomes"></ul>
+  </section>
+
+  <section id="tela-noticia" class="noticia-giz" hidden>
+    <p class="noticia-icone" id="noticia-icone"></p>
+    <h1 id="noticia-titulo"></h1>
+    <p class="giz-texto" id="noticia-texto"></p>
+    <ul class="mudou" id="noticia-mudou"></ul>
+    <p class="giz-rotulo" id="noticia-contagem"></p>
+  </section>
+
+  <section id="tela-rodada" hidden>
+    <div class="rodada-topo">
+      <div>
+        <p class="giz-rotulo" id="rodada-titulo"></p>
+        <p class="preco-giz" id="rodada-preco">—</p>
+        <p class="giz-texto" id="rodada-seta"></p>
+      </div>
+      <div class="rodada-lado">
+        <p class="relogio-giz" id="rodada-relogio"></p>
+        <p class="giz-texto" id="rodada-restante"></p>
+        <p class="giz-texto" id="rodada-exporta"></p>
+      </div>
+    </div>
+    <div class="rodada-meio">
+      <div id="rodada-grafico" class="grafico"></div>
+      <ol id="rodada-ultimas" class="ultimas"></ol>
+    </div>
+    <p id="rodada-pausa" class="pausa-giz" hidden>Pausado</p>
+  </section>
+
+  <section id="tela-fim" hidden>
+    <h1 id="fim-titulo"></h1>
+    <p class="giz-texto" id="fim-preco"></p>
+    <div id="fim-ranking" class="ranking-duplo">
+      <div><h2 class="vende">Vendedores: quem juntou mais dinheiro</h2><ol id="fim-vendedores" class="ranking"></ol></div>
+      <div><h2 class="compra">Compradores: quem levou mais</h2><ol id="fim-compradores" class="ranking"></ol></div>
+    </div>
+    <div id="fim-geral" hidden><h2>Ranking geral</h2><ol id="fim-geral-lista" class="ranking colunas-2"></ol></div>
+    <div id="fim-explicacao" class="explicacao-giz" hidden></div>
+  </section>
+
+  <section id="tela-fechamento" hidden>
+    <h1>Fechamento</h1>
+    <div class="fechamento">
+      <div id="fechamento-grafico" class="grafico"></div>
+      <table class="tabela-giz" id="fechamento-rodadas"><thead><tr><th>Rodada</th><th>Notícia</th><th>Dinheiro total</th><th>Produto total</th><th>Preço médio</th></tr></thead><tbody id="fechamento-linhas"></tbody></table>
+    </div>
+    <h2>Ranking geral final</h2>
+    <ol id="fechamento-geral" class="ranking colunas-2"></ol>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase-config.js?v=2026-12-21-mercado"></script>
+<script src="js/dinheiro.js?v=2026-12-21-mercado"></script>
+<script src="js/pontos.js?v=2026-12-21-mercado"></script>
+<script src="js/regras.js?v=2026-12-21-mercado"></script>
+<script src="js/noticias.js?v=2026-12-21-mercado"></script>
+<script src="js/grafico.js?v=2026-12-21-mercado"></script>
+<script src="js/rede.js?v=2026-12-21-mercado"></script>
+<script src="js/comum.js?v=2026-12-21-mercado"></script>
+<script src="js/projetor.js?v=2026-12-21-mercado"></script>
+</body>
+</html>
